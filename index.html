@@ -2168,15 +2168,21 @@
       <!-- VISTA DESBLOQUEADA -->
       <div id="notesUnlockedView" class="hidden space-y-5">
         
-        <div class="text-center border-b border-custard-200 pb-4">
-          <h3 class="font-title font-bold text-cocoa text-xl sm:text-2xl flex items-center justify-center gap-2">
-            <span>💌</span>
-            <span>Nuestras Notitas</span>
-            <span class="xmas-only-inline" aria-hidden="true">🎄</span>
-          </h3>
-          <p class="text-xs sm:text-sm text-cocoa-light mt-1">
-            Un rinconcito para dejarnos mensajitos bonitos.
-          </p>
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 border-b border-custard-200 pb-4">
+          <div class="text-center sm:text-left">
+            <h3 class="font-title font-bold text-cocoa text-xl sm:text-2xl flex items-center justify-center sm:justify-start gap-2">
+              <span>💌</span>
+              <span>Nuestras Notitas</span>
+              <span class="xmas-only-inline" aria-hidden="true">🎄</span>
+            </h3>
+            <p class="text-xs sm:text-sm text-cocoa-light mt-1">
+              Un rinconcito para dejarnos mensajitos bonitos.
+            </p>
+          </div>
+          <button type="button" onclick="lockNotes()" aria-label="Bloquear las notitas" title="Bloquear las notitas" class="btn-squish self-center sm:self-auto shrink-0 inline-flex items-center justify-center gap-1.5 bg-white hover:bg-custard-100 text-cocoa font-title font-bold text-xs px-4 py-2 rounded-full border-2 border-cocoa">
+            <span>🔒</span>
+            <span>Bloquear notitas</span>
+          </button>
         </div>
 
         <!-- Formulario para agregar nueva nota -->
@@ -2964,6 +2970,10 @@
 
     function lockNotes() {
       sessionStorage.removeItem('notesUnlocked');
+      const input = document.getElementById('notesPassInput');
+      const errorEl = document.getElementById('notesPassError');
+      if (input) input.value = '';
+      if (errorEl) errorEl.classList.add('hidden');
       checkNotesLockState();
       showToast('🔒', 'Buzón bloqueado.');
     }
