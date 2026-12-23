@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Para Karla • Pompompurin Showcase de parte de Rome</title>
+  <title>Para Karla • Pompompurin Showcase de parte de Rome 🎄</title>
   
   <!-- Fonts: Comfortaa & Plus Jakarta Sans -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -38,6 +38,13 @@
             },
             cream: '#fff9ec',
             caramel: '#d97706',
+            holly: {
+              red: '#b91c1c',
+              soft: '#fee2e2',
+              pine: '#166534',
+              mint: '#dcfce7',
+              berry: '#dc2626',
+            },
           },
           fontFamily: {
             title: ['Comfortaa', 'cursive', 'sans-serif'],
@@ -51,10 +58,156 @@
   <style>
     body {
       background-color: #fff9ec;
-      background-image: 
+      background-image:
         radial-gradient(#ecdca9 1px, transparent 1px);
       background-size: 28px 28px;
       color: #351000;
+      transition: background-color 0.35s ease;
+    }
+
+    /* Christmas warm theme layered on the Custard Pudding palette */
+    body.christmas-mode {
+      background-color: #fff7ee;
+      background-image:
+        radial-gradient(rgba(185, 28, 28, 0.11) 1.2px, transparent 1.2px),
+        radial-gradient(rgba(22, 101, 52, 0.10) 1.2px, transparent 1.2px);
+      background-size: 36px 36px;
+      background-position: 0 0, 18px 18px;
+    }
+
+    body.christmas-mode header {
+      background-color: rgba(255, 248, 240, 0.94);
+      border-bottom-color: rgba(185, 28, 28, 0.25);
+    }
+
+    body.christmas-mode .xmas-only {
+      display: block;
+    }
+    body.christmas-mode .xmas-only-flex {
+      display: flex;
+    }
+    body.christmas-mode .xmas-only-inline {
+      display: inline-flex;
+    }
+    body:not(.christmas-mode) .xmas-only,
+    body:not(.christmas-mode) .xmas-only-flex,
+    body:not(.christmas-mode) .xmas-only-inline {
+      display: none !important;
+    }
+
+    body.christmas-mode #inicio {
+      background-image: linear-gradient(135deg, #fff6f2 0%, #ffffff 48%, #fef3c7 100%);
+      border-color: #8f1d1d;
+    }
+
+    /* Falling snow layer */
+    #snowCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 40;
+      transition: opacity 0.4s ease;
+    }
+    body:not(.christmas-mode) #snowCanvas {
+      opacity: 0;
+    }
+
+    /* Twinkling fairy lights garland under navbar */
+    .fairy-lights-bar {
+      position: relative;
+      height: 18px;
+      overflow: hidden;
+      pointer-events: none;
+      margin-top: -1px;
+    }
+    .fairy-wire {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 6px;
+      border-bottom: 2px solid #592100;
+      opacity: 0.55;
+    }
+    .fairy-bulbs {
+      display: flex;
+      justify-content: space-around;
+      align-items: flex-start;
+      padding: 0 8px;
+      position: relative;
+      z-index: 1;
+    }
+    .fairy-bulb {
+      width: 9px;
+      height: 12px;
+      border-radius: 50% 50% 55% 55%;
+      margin-top: 3px;
+      position: relative;
+      animation: twinkle 2.4s ease-in-out infinite;
+    }
+    .fairy-bulb::before {
+      content: '';
+      position: absolute;
+      top: -3px;
+      left: 2px;
+      width: 5px;
+      height: 3.5px;
+      background: #166534;
+      border-radius: 2px 2px 0 0;
+    }
+    .bulb-red { background: #dc2626; box-shadow: 0 2px 8px rgba(220, 38, 38, 0.75); }
+    .bulb-gold { background: #f59e0b; box-shadow: 0 2px 8px rgba(245, 158, 11, 0.85); animation-delay: 0.6s; }
+    .bulb-green { background: #16a34a; box-shadow: 0 2px 8px rgba(22, 163, 74, 0.75); animation-delay: 1.2s; }
+    .bulb-cream { background: #fde68a; box-shadow: 0 2px 10px rgba(253, 230, 138, 0.95); animation-delay: 1.8s; }
+
+    @keyframes twinkle {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.45; transform: scale(0.88); }
+    }
+
+    /* Santa hat overlay on Pompompurin hero image */
+    .purin-figure-wrap {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 12rem;
+      height: 12rem;
+    }
+    .purin-santa-hat {
+      position: absolute;
+      pointer-events: none;
+      width: 108px;
+      height: 82px;
+      top: 4px;
+      left: 20px;
+      transform: rotate(-14deg);
+      transform-origin: center bottom;
+      transition: all 0.28s cubic-bezier(0.34, 1.56, 0.64, 1);
+      filter: drop-shadow(0 3px 4px rgba(89, 33, 0, 0.22));
+      z-index: 2;
+    }
+    .purin-santa-hat.hat-pose-2 {
+      width: 104px;
+      height: 78px;
+      top: -24px;
+      left: 44px;
+      transform: rotate(-4deg);
+    }
+
+    /* Mini hat on navbar avatar */
+    .nav-santa-hat {
+      position: absolute;
+      top: -9px;
+      left: -4px;
+      width: 28px;
+      height: 22px;
+      transform: rotate(-18deg);
+      pointer-events: none;
+      z-index: 10;
+      filter: drop-shadow(0 1px 2px rgba(89, 33, 0, 0.25));
     }
 
     /* Tactile squish button */
@@ -75,43 +228,1095 @@
       transform: translateY(-3px);
       box-shadow: 0 12px 24px -4px rgba(89, 33, 0, 0.12);
     }
+
+    /* Gift box gentle bounce */
+    @keyframes giftWiggle {
+      0%, 100% { transform: rotate(0deg) scale(1); }
+      25% { transform: rotate(-3deg) scale(1.03); }
+      75% { transform: rotate(3deg) scale(1.03); }
+    }
+    .gift-wiggle:hover {
+      animation: giftWiggle 0.6s ease-in-out infinite;
+    }
+
+    /* Thread line for interconnected replies */
+    .reply-thread {
+      border-left: 2.5px dashed rgba(89, 33, 0, 0.22);
+      margin-left: 0.55rem;
+      padding-left: 0.75rem;
+    }
+    .reply-item {
+      position: relative;
+    }
+    .reply-item::before {
+      content: '';
+      position: absolute;
+      left: -0.75rem;
+      top: 0.95rem;
+      width: 0.6rem;
+      border-top: 2px dashed rgba(89, 33, 0, 0.22);
+    }
+
+    /* ===== Adornos navideños en todas las secciones ===== */
+    .xmas-deco { display: none; }
+    body.christmas-mode .xmas-deco { display: flex; }
+
+    body.christmas-mode main > section {
+      position: relative;
+      overflow: hidden;
+      padding-top: 3.25rem;
+      border-color: rgba(185, 28, 28, 0.55);
+      box-shadow: 0 12px 28px rgba(185, 28, 28, 0.10);
+    }
+    body.christmas-mode main > section[class~="bg-white"],
+    body.christmas-mode #valores {
+      background-image: linear-gradient(135deg, #fffafa 0%, #fffdf5 48%, #f0fdf4 100%);
+    }
+    /* Listón navideño en la parte superior de cada sección */
+    body.christmas-mode main > section::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 8px;
+      background: repeating-linear-gradient(
+        115deg,
+        #b91c1c 0 12px,
+        #fff9ec 12px 22px,
+        #166534 22px 34px,
+        #fff9ec 34px 44px
+      );
+      opacity: 0.92;
+      z-index: 3;
+      pointer-events: none;
+    }
+    /* Esferitas colgantes */
+    .xmas-baubles {
+      position: absolute;
+      top: 8px;
+      right: 22px;
+      align-items: flex-start;
+      gap: 0.5rem;
+      z-index: 4;
+      pointer-events: none;
+    }
+    .xmas-bauble {
+      position: relative;
+      width: 1rem;
+      height: 1rem;
+      margin-top: 1.05rem;
+      border-radius: 9999px;
+      border: 1.5px solid #592100;
+      box-shadow: inset -2px -2px 3px rgba(0, 0, 0, 0.18), inset 2px 2px 2px rgba(255, 255, 255, 0.5);
+    }
+    .xmas-bauble::before {
+      content: '';
+      position: absolute;
+      left: 50%;
+      bottom: 100%;
+      width: 1.5px;
+      height: 1.05rem;
+      background: #592100;
+      opacity: 0.5;
+      transform: translateX(-50%);
+    }
+    .xmas-bauble::after {
+      content: '';
+      position: absolute;
+      left: 50%;
+      top: -0.3rem;
+      width: 0.42rem;
+      height: 0.26rem;
+      border-radius: 2px;
+      background: #f59e0b;
+      border: 1px solid #592100;
+      transform: translateX(-50%);
+    }
+    .xmas-bauble-red { background: radial-gradient(circle at 35% 30%, #fca5a5, #dc2626 55%, #991b1b); }
+    .xmas-bauble-gold { background: radial-gradient(circle at 35% 30%, #fef3c7, #f59e0b 55%, #b45309); }
+    .xmas-bauble-green { background: radial-gradient(circle at 35% 30%, #bbf7d0, #16a34a 55%, #166534); }
+    .xmas-bauble:nth-child(2) { margin-top: 1.35rem; }
+    .xmas-bauble:nth-child(3) { margin-top: 1.15rem; }
+
+    /* Tarjetas con detallitos navideños */
+    body.christmas-mode #planes .card-hover,
+    body.christmas-mode #valores .card-hover,
+    body.christmas-mode #galeria .card-hover {
+      position: relative;
+      border-color: rgba(185, 28, 28, 0.4);
+    }
+    body.christmas-mode #planes .card-hover::after,
+    body.christmas-mode #valores .card-hover::after {
+      position: absolute;
+      top: 0.7rem;
+      right: 0.8rem;
+      font-size: 1.05rem;
+      line-height: 1;
+      pointer-events: none;
+    }
+    body.christmas-mode #planes .card-hover:nth-child(1)::after { content: '🎄'; }
+    body.christmas-mode #planes .card-hover:nth-child(2)::after { content: '⭐'; }
+    body.christmas-mode #planes .card-hover:nth-child(3)::after { content: '❄️'; }
+    body.christmas-mode #planes .card-hover:nth-child(4)::after { content: '🎁'; }
+    body.christmas-mode #valores .card-hover:nth-child(1)::after { content: '⭐'; }
+    body.christmas-mode #valores .card-hover:nth-child(2)::after { content: '🎁'; }
+    body.christmas-mode #valores .card-hover:nth-child(3)::after { content: '🔔'; }
+    body.christmas-mode #galeria .card-hover::after {
+      position: absolute;
+      top: 1.4rem;
+      right: 1.4rem;
+      width: 2rem;
+      height: 2rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #fff9ec;
+      border: 1.5px solid #b91c1c;
+      border-radius: 9999px;
+      font-size: 1rem;
+      line-height: 1;
+      box-shadow: 0 3px 6px rgba(89, 33, 0, 0.18);
+      z-index: 5;
+      pointer-events: none;
+    }
+    body.christmas-mode #galeria .card-hover:nth-child(1)::after { content: '🎄'; }
+    body.christmas-mode #galeria .card-hover:nth-child(2)::after { content: '⭐'; }
+    body.christmas-mode #galeria .card-hover:nth-child(3)::after { content: '🔔'; }
+    body.christmas-mode #galeria .card-hover:nth-child(4)::after { content: '❄️'; }
+    body.christmas-mode #galeria .card-hover:nth-child(5)::after { content: '🎁'; }
+    body.christmas-mode #galeria .card-hover:nth-child(6)::after { content: '🍪'; }
+
+    body.christmas-mode #featuredPlanBox {
+      border-color: rgba(185, 28, 28, 0.35);
+      background-image: linear-gradient(90deg, #fee2e2 0%, #fffdf5 50%, #dcfce7 100%);
+    }
+    body.christmas-mode #editNoteModal > div {
+      border-color: rgba(185, 28, 28, 0.55);
+    }
+
+    /* Cartas de Navidad plegables (cerradas hasta que Karla las abre) */
+    .xmas-letter-wrap {
+      perspective: 1200px;
+    }
+    .xmas-envelope {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+      width: 100%;
+      min-height: 290px;
+      padding: 1.25rem 1.25rem 1.5rem;
+      border: 2px solid #b91c1c;
+      border-radius: 1.5rem;
+      background:
+        linear-gradient(135deg, rgba(255,255,255,0.55) 0%, transparent 45%),
+        linear-gradient(160deg, #fff9ec 0%, #fff3d6 58%, #ffe4e6 100%);
+      box-shadow: 0 10px 22px rgba(185, 28, 28, 0.14);
+      cursor: pointer;
+      overflow: hidden;
+      text-align: center;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+    .xmas-envelope:hover {
+      transform: translateY(-4px) rotate(-0.6deg);
+      box-shadow: 0 16px 28px rgba(185, 28, 28, 0.22);
+    }
+    .xmas-envelope:active {
+      transform: translateY(-1px) scale(0.99);
+    }
+    .xmas-envelope-flap {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 55%;
+      background: linear-gradient(180deg, #dc2626 0%, #b91c1c 55%, #991b1b 100%);
+      clip-path: polygon(0 0, 100% 0, 50% 100%);
+      filter: drop-shadow(0 4px 5px rgba(89, 33, 0, 0.18));
+    }
+    .xmas-envelope::before,
+    .xmas-envelope::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      width: 52%;
+      height: 48%;
+      pointer-events: none;
+      opacity: 0.55;
+    }
+    .xmas-envelope::before {
+      left: 0;
+      background: linear-gradient(to top right, rgba(252, 211, 77, 0.4), transparent 65%);
+      clip-path: polygon(0 100%, 100% 100%, 0 0);
+    }
+    .xmas-envelope::after {
+      right: 0;
+      background: linear-gradient(to top left, rgba(252, 211, 77, 0.4), transparent 65%);
+      clip-path: polygon(100% 100%, 0 100%, 100% 0);
+    }
+    .xmas-envelope-seal {
+      position: absolute;
+      top: 44%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 3.5rem;
+      height: 3.5rem;
+      border-radius: 9999px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: radial-gradient(circle at 35% 30%, #fde68a 0%, #f59e0b 55%, #b45309 100%);
+      border: 3px solid #fff7ed;
+      box-shadow: 0 4px 10px rgba(53, 16, 0, 0.32), inset 0 2px 4px rgba(255, 255, 255, 0.5);
+      color: #592100;
+      font-family: 'Comfortaa', cursive, sans-serif;
+      font-weight: 800;
+      font-size: 0.78rem;
+      letter-spacing: -0.02em;
+      z-index: 2;
+    }
+    .xmas-letter-wrap .xmas-letter-paper {
+      display: none;
+    }
+    .xmas-letter-wrap.is-open .xmas-envelope {
+      display: none;
+    }
+    .xmas-letter-wrap.is-open .xmas-letter-paper {
+      display: block;
+      transform-origin: top center;
+      animation: xmasLetterUnfold 0.75s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+    @keyframes xmasLetterUnfold {
+      0% { opacity: 0; transform: rotateX(-82deg) translateY(-10px); }
+      55% { opacity: 1; }
+      100% { opacity: 1; transform: rotateX(0deg) translateY(0); }
+    }
+
+    /* ===== Sección de música: una canción grande + 3 pequeñas ===== */
+    #musicShowcase {
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+    }
+    #musicFeatured { min-width: 0; }
+    #musicThumbs {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0.65rem;
+      align-items: stretch;
+    }
+    @media (min-width: 640px) {
+      #musicThumbs { gap: 1rem; }
+    }
+    .music-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      height: 100%;
+      min-width: 0;
+      transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease, background-color 0.22s ease;
+    }
+    .music-card.is-featured {
+      padding: 1rem;
+      border-radius: 1.5rem;
+      animation: musicFeatureIn 0.38s cubic-bezier(0.22, 0.9, 0.3, 1);
+    }
+    @media (min-width: 640px) {
+      .music-card.is-featured { padding: 1.5rem; }
+    }
+    @keyframes musicFeatureIn {
+      from { opacity: 0.7; transform: translateY(8px) scale(0.985); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .music-card-body {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      min-width: 0;
+    }
+    .music-media {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      overflow: hidden;
+      border-radius: 0.75rem;
+      background: #000;
+      border: 1px solid rgba(89, 33, 0, 0.2);
+      box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.25);
+    }
+    .music-card.is-featured .music-media { border-radius: 1rem; }
+    .music-media video {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      background: #000;
+    }
+    .music-thumb-overlay {
+      position: absolute;
+      inset: 0;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0.3rem;
+      padding: 0.35rem;
+      text-align: center;
+      color: #fff;
+      background: linear-gradient(180deg, rgba(0, 0, 0, 0.06) 0%, rgba(0, 0, 0, 0.2) 50%, rgba(0, 0, 0, 0.62) 100%);
+      pointer-events: none;
+      transition: background 0.2s ease;
+    }
+    .music-thumb-play {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 2.1rem;
+      height: 2.1rem;
+      padding-left: 2px;
+      border-radius: 9999px;
+      background: rgba(255, 255, 255, 0.94);
+      color: #b91c1c;
+      font-size: 0.82rem;
+      line-height: 1;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.28);
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+    @media (min-width: 640px) {
+      .music-thumb-play { width: 2.5rem; height: 2.5rem; font-size: 0.95rem; }
+    }
+    .music-thumb-label {
+      display: none;
+      font-size: 0.62rem;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+      text-shadow: 0 1px 3px rgba(0, 0, 0, 0.55);
+    }
+    @media (min-width: 640px) {
+      .music-thumb-label { display: inline; }
+    }
+    .music-info { min-width: 0; }
+    .music-card.is-featured .music-info {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 0.9rem;
+      align-items: center;
+    }
+    @media (min-width: 768px) {
+      .music-card.is-featured .music-info {
+        grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.35fr);
+        gap: 1.25rem;
+      }
+    }
+    .music-head { min-width: 0; }
+    .music-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.35rem 0.5rem;
+      margin-bottom: 0.35rem;
+      font-size: 0.75rem;
+      line-height: 1rem;
+      font-weight: 700;
+      color: var(--xmas-muted, #92400e);
+    }
+    .music-artist {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      min-width: 0;
+    }
+    .music-dot {
+      display: inline-block;
+      width: 0.5rem;
+      height: 0.5rem;
+      flex-shrink: 0;
+      border-radius: 9999px;
+      background: #d97706;
+    }
+    .music-badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.15rem 0.55rem;
+      border-radius: 9999px;
+      font-size: 0.68rem;
+      line-height: 1rem;
+      font-weight: 600;
+      background: #fef3c7;
+      color: #592100;
+      border: 1px solid rgba(180, 83, 9, 0.3);
+      white-space: nowrap;
+    }
+    .music-title {
+      margin: 0;
+      font-family: Comfortaa, cursive, sans-serif;
+      font-weight: 700;
+      color: var(--xmas-pine-800, #592100);
+      line-height: 1.22;
+      overflow-wrap: anywhere;
+    }
+    .music-card.is-featured .music-title { font-size: 1.3rem; }
+    @media (min-width: 640px) {
+      .music-card.is-featured .music-title { font-size: 1.65rem; }
+    }
+    .music-quote,
+    .music-footer { display: none; }
+    .music-card.is-featured .music-quote {
+      display: block;
+      margin: 0;
+      padding: 0.85rem 1rem;
+      border-radius: 0.9rem;
+      border: 1px solid rgba(180, 83, 9, 0.28);
+      border-left: 4px solid #d97706;
+      background: linear-gradient(135deg, #fff9ec 0%, #ffffff 48%, #fef3c7 100%);
+      color: var(--xmas-pine-800, #592100);
+      font-size: 0.9rem;
+      line-height: 1.65;
+      font-weight: 600;
+    }
+    @media (min-width: 640px) {
+      .music-card.is-featured .music-quote { font-size: 1rem; }
+    }
+    .music-card.is-featured .music-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin-top: 1rem;
+      padding-top: 0.85rem;
+      border-top: 1px solid rgba(180, 83, 9, 0.25);
+      font-size: 0.75rem;
+      line-height: 1rem;
+      font-weight: 500;
+      color: var(--xmas-muted, #92400e);
+    }
+    .music-footer-icon {
+      color: var(--xmas-red-700, #b45309);
+      font-weight: 700;
+      font-size: 0.95rem;
+    }
+
+    /* Tarjetas pequeñas: selector */
+    .music-card:not(.is-featured) {
+      padding: 0.5rem;
+      border-radius: 0.95rem;
+      cursor: pointer;
+    }
+    @media (min-width: 640px) {
+      .music-card:not(.is-featured) {
+        padding: 0.65rem;
+        border-radius: 1.1rem;
+      }
+    }
+    .music-card:not(.is-featured) .music-card-body { gap: 0.45rem; }
+    .music-card:not(.is-featured) .music-media { border-radius: 0.6rem; }
+    .music-card:not(.is-featured) video { pointer-events: none; }
+    .music-card:not(.is-featured) .music-thumb-overlay { display: flex; }
+    .music-card:not(.is-featured):hover {
+      transform: translateY(-3px);
+      box-shadow: 0 12px 24px -4px rgba(89, 33, 0, 0.18);
+    }
+    .music-card:not(.is-featured):hover .music-thumb-play {
+      transform: scale(1.1);
+      background: #ffffff;
+    }
+    .music-card:not(.is-featured):focus-visible {
+      outline: 3px solid var(--xmas-gold-500, #d97706);
+      outline-offset: 3px;
+    }
+    .music-card:not(.is-featured) .music-meta {
+      margin-bottom: 0.1rem;
+      gap: 0.2rem;
+      font-size: 0.6rem;
+      line-height: 0.9rem;
+    }
+    @media (min-width: 640px) {
+      .music-card:not(.is-featured) .music-meta {
+        font-size: 0.68rem;
+        line-height: 1rem;
+      }
+    }
+    .music-card:not(.is-featured) .music-artist {
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      line-height: 1.15;
+    }
+    .music-card:not(.is-featured) .music-dot {
+      width: 0.38rem;
+      height: 0.38rem;
+      margin-right: 0.22rem;
+      vertical-align: middle;
+    }
+    .music-card:not(.is-featured) .music-badge { display: none; }
+    .music-card:not(.is-featured) .music-title {
+      font-size: 0.7rem;
+      line-height: 1.18;
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    @media (min-width: 640px) {
+      .music-card:not(.is-featured) .music-title {
+        font-size: 0.9rem;
+        line-height: 1.22;
+        -webkit-line-clamp: 2;
+      }
+    }
+
+    /* ===== Paleta navideña (Modo Navidad) =====
+       Rojo, verde pino, dorado y crema en todo el sitio.
+       Los elementos con .purin-keep conservan su paleta original (custard/cocoa). */
+    body.christmas-mode {
+      --xmas-pine-950: #052e16;
+      --xmas-pine-900: #0f3d2b;
+      --xmas-pine-800: #14532d;
+      --xmas-pine-700: #166534;
+      --xmas-pine-100: #dcfce7;
+      --xmas-red-900: #7f1d1d;
+      --xmas-red-800: #991b1b;
+      --xmas-red-700: #b91c1c;
+      --xmas-red-600: #dc2626;
+      --xmas-red-100: #fee2e2;
+      --xmas-red-50: #fff1f2;
+      --xmas-gold-700: #b45309;
+      --xmas-gold-500: #d97706;
+      --xmas-gold-300: #fcd34d;
+      --xmas-gold-200: #fde68a;
+      --xmas-cream: #fffaf0;
+      --xmas-ivory: #fffdf7;
+      --xmas-ink: #0f2e1d;
+      --xmas-muted: #486152;
+      background-color: #fff5e7;
+      background-image:
+        radial-gradient(rgba(185, 28, 28, 0.13) 1.2px, transparent 1.2px),
+        radial-gradient(rgba(22, 101, 52, 0.12) 1.2px, transparent 1.2px);
+      background-size: 36px 36px;
+      background-position: 0 0, 18px 18px;
+      color: var(--xmas-ink);
+    }
+    body.christmas-mode ::selection {
+      background: var(--xmas-gold-200);
+      color: var(--xmas-pine-800);
+    }
+
+    /* Textos y bordes generales (sin tocar a Purin) */
+    body.christmas-mode .text-cocoa:not(.purin-keep):not(.purin-keep *) { color: var(--xmas-pine-800); }
+    body.christmas-mode .text-cocoa-dark:not(.purin-keep):not(.purin-keep *) { color: var(--xmas-ink); }
+    body.christmas-mode .text-cocoa-light:not(.purin-keep):not(.purin-keep *) { color: var(--xmas-muted); }
+    body.christmas-mode .text-caramel:not(.purin-keep):not(.purin-keep *) { color: var(--xmas-gold-700); }
+    body.christmas-mode .text-amber-700:not(.purin-keep):not(.purin-keep *) { color: var(--xmas-red-700); }
+    body.christmas-mode .text-amber-900:not(.purin-keep):not(.purin-keep *) { color: #713f12; }
+
+    body.christmas-mode [class~="border-cocoa"]:not(.purin-keep):not(.purin-keep *),
+    body.christmas-mode [class~="border-cocoa/20"]:not(.purin-keep):not(.purin-keep *),
+    body.christmas-mode [class~="border-cocoa/30"]:not(.purin-keep):not(.purin-keep *),
+    body.christmas-mode [class~="border-cocoa/40"]:not(.purin-keep):not(.purin-keep *) {
+      border-color: var(--xmas-pine-700);
+    }
+    body.christmas-mode [class~="border-custard-200"]:not(.purin-keep):not(.purin-keep *),
+    body.christmas-mode [class~="border-custard-300"]:not(.purin-keep):not(.purin-keep *) {
+      border-color: rgba(180, 83, 9, 0.32);
+    }
+    body.christmas-mode [class~="border-custard-400"]:not(.purin-keep):not(.purin-keep *) {
+      border-color: rgba(180, 83, 9, 0.6);
+    }
+
+    body.christmas-mode [class~="bg-custard-50"]:not(.purin-keep):not(.purin-keep *) { background-color: var(--xmas-cream); }
+    body.christmas-mode [class~="bg-custard-50/80"]:not(.purin-keep):not(.purin-keep *) { background-color: #f7fcf8; }
+    body.christmas-mode [class~="bg-custard-100"]:not(.purin-keep):not(.purin-keep *) { background-color: #fef3e2; }
+    body.christmas-mode [class~="bg-custard-200"]:not(.purin-keep):not(.purin-keep *) { background-color: var(--xmas-gold-200); }
+    body.christmas-mode [class~="bg-custard-300"]:not(.purin-keep):not(.purin-keep *) { background-color: var(--xmas-gold-300); }
+    body.christmas-mode [class~="bg-amber-200"]:not(.purin-keep):not(.purin-keep *) { background-color: var(--xmas-gold-200); }
+    body.christmas-mode [class~="bg-amber-500"]:not(.purin-keep):not(.purin-keep *) { background-color: var(--xmas-red-600); }
+
+    /* Botones: rojo navideño con texto crema (Purin conserva el suyo) */
+    body.christmas-mode .btn-squish {
+      background-color: var(--xmas-red-700) !important;
+      color: #fff8ec !important;
+      border-color: var(--xmas-red-900) !important;
+      box-shadow: 0 3px 0 var(--xmas-red-900);
+    }
+    body.christmas-mode .btn-squish:hover {
+      background-color: var(--xmas-red-800) !important;
+      color: #fff8ec !important;
+    }
+    body.christmas-mode .btn-squish:active {
+      box-shadow: 0 0 0 var(--xmas-red-900);
+    }
+    body.christmas-mode .purin-keep.btn-squish {
+      background-color: var(--xmas-gold-300) !important;
+      color: #592100 !important;
+      border-color: #592100 !important;
+      box-shadow: 0 3px 0 #592100 !important;
+    }
+    body.christmas-mode .purin-keep.btn-squish:hover {
+      background-color: #fcd34d !important;
+      color: #592100 !important;
+    }
+    body.christmas-mode .purin-keep.btn-squish:active {
+      box-shadow: 0 0 0 #592100 !important;
+    }
+
+    /* Barra superior: verde pino con acentos dorados y rojos */
+    body.christmas-mode header {
+      background: linear-gradient(95deg, #0f3d2b 0%, #14532d 50%, #7f1d1d 100%);
+      border-bottom-color: rgba(253, 230, 138, 0.45);
+      box-shadow: 0 6px 20px rgba(15, 61, 43, 0.22);
+    }
+    body.christmas-mode header .text-cocoa { color: #fff8ec !important; }
+    body.christmas-mode header .text-cocoa-light { color: #d1fae5 !important; }
+    body.christmas-mode header nav { color: #fef3c7; }
+    body.christmas-mode header nav a:not(.btn-squish) { color: #fef3c7; }
+    body.christmas-mode header nav a:not(.btn-squish):hover { color: var(--xmas-gold-300) !important; }
+    body.christmas-mode #xmasToggleBtn {
+      background-color: var(--xmas-gold-200) !important;
+      color: var(--xmas-pine-800) !important;
+      border-color: var(--xmas-gold-300) !important;
+      box-shadow: 0 3px 0 var(--xmas-gold-700) !important;
+    }
+    body.christmas-mode #xmasToggleBtn:hover {
+      background-color: var(--xmas-gold-300) !important;
+      color: var(--xmas-pine-900) !important;
+    }
+    body.christmas-mode #xmasToggleBtn:active {
+      box-shadow: 0 0 0 var(--xmas-gold-700) !important;
+    }
+    body.christmas-mode .fairy-wire {
+      border-bottom-color: var(--xmas-gold-200);
+      opacity: 0.45;
+    }
+    body.christmas-mode .fairy-bulb::before { background: #fef3c7; }
+
+    /* Secciones */
+    body.christmas-mode main > section {
+      border-color: rgba(20, 83, 45, 0.5);
+      box-shadow: 0 14px 30px rgba(15, 61, 43, 0.11);
+    }
+    body.christmas-mode #inicio {
+      background-image: linear-gradient(135deg, #fef2f2 0%, #fffbf2 44%, #dcfce7 100%) !important;
+      border-color: var(--xmas-pine-800) !important;
+    }
+    body.christmas-mode #inicio [class~="bg-white/90"] {
+      background-color: var(--xmas-ivory) !important;
+      border-color: var(--xmas-gold-500) !important;
+      color: var(--xmas-pine-800) !important;
+    }
+    body.christmas-mode #inicio a.btn-squish[href="#planes"] {
+      background-color: var(--xmas-pine-700) !important;
+      color: #fff8ec !important;
+      border-color: var(--xmas-pine-900) !important;
+      box-shadow: 0 3px 0 var(--xmas-pine-900) !important;
+    }
+    body.christmas-mode #inicio a.btn-squish[href="#planes"]:hover {
+      background-color: var(--xmas-pine-800) !important;
+    }
+    body.christmas-mode #inicio a.btn-squish[href="#planes"]:active {
+      box-shadow: 0 0 0 var(--xmas-pine-900) !important;
+    }
+
+    /* Navidad: cuenta regresiva y regalito */
+    body.christmas-mode #navidad {
+      background-image: linear-gradient(135deg, #fee2e2 0%, #fffaf0 46%, #dcfce7 100%) !important;
+      border-color: var(--xmas-red-700) !important;
+    }
+    body.christmas-mode #xmasTimerGrid > div {
+      background-color: var(--xmas-ivory) !important;
+    }
+    body.christmas-mode #xmasGiftIcon {
+      background-image: linear-gradient(135deg, #fee2e2 0%, #fde68a 100%) !important;
+      border-color: var(--xmas-pine-700) !important;
+    }
+    body.christmas-mode #xmasGiftBtn.gift-locked #xmasGiftAction {
+      background-color: var(--xmas-gold-200) !important;
+      color: var(--xmas-pine-800) !important;
+      border-color: var(--xmas-gold-700) !important;
+      box-shadow: 0 3px 0 var(--xmas-gold-700) !important;
+    }
+    body.christmas-mode #xmasGiftBtn.gift-locked #xmasGiftAction:hover {
+      background-color: var(--xmas-gold-300) !important;
+    }
+
+    /* Planes */
+    body.christmas-mode #planes {
+      background-image: linear-gradient(135deg, #fffbf2 0%, #f0fdf4 55%, #fef2f2 100%) !important;
+      border-color: var(--xmas-pine-700) !important;
+    }
+    body.christmas-mode #planes [class~="border-custard-200"] {
+      border-color: rgba(185, 28, 28, 0.22) !important;
+    }
+    body.christmas-mode #planes #featuredPlanBox {
+      background-image: linear-gradient(90deg, #fee2e2 0%, #fffaf0 50%, #dcfce7 100%) !important;
+      border-color: rgba(185, 28, 28, 0.35) !important;
+    }
+    body.christmas-mode #planes #featuredPlanBox > div:first-child {
+      background-color: var(--xmas-gold-200) !important;
+      border-color: var(--xmas-gold-700) !important;
+    }
+    body.christmas-mode #planes .card-hover {
+      background-color: var(--xmas-cream) !important;
+      border-color: rgba(185, 28, 28, 0.32) !important;
+    }
+    body.christmas-mode #planes .card-hover:nth-child(even) {
+      background-color: #f0fdf4 !important;
+      border-color: rgba(22, 101, 52, 0.32) !important;
+    }
+
+    /* Música */
+    body.christmas-mode #musica {
+      background-image: linear-gradient(135deg, #f0fdf4 0%, #fffdf7 50%, #fef2f2 100%) !important;
+      border-color: var(--xmas-pine-700) !important;
+    }
+    body.christmas-mode #musica [class~="border-custard-200"] {
+      border-color: rgba(180, 83, 9, 0.25) !important;
+    }
+    body.christmas-mode #musica .inline-flex[class~="bg-custard-200"] {
+      background-color: var(--xmas-red-700) !important;
+      color: #fff8ec !important;
+      border-color: var(--xmas-red-900) !important;
+    }
+    body.christmas-mode #musica .shrink-0[class~="bg-custard-50"] {
+      background-color: var(--xmas-pine-100) !important;
+      border-color: rgba(22, 101, 52, 0.3) !important;
+      color: var(--xmas-pine-700) !important;
+    }
+    body.christmas-mode #musica .music-card {
+      background-color: var(--xmas-cream) !important;
+      border-color: rgba(185, 28, 28, 0.45) !important;
+    }
+    body.christmas-mode #musica .music-card[data-accent="mint"] {
+      background-color: #f0fdf4 !important;
+      border-color: rgba(22, 101, 52, 0.45) !important;
+    }
+    body.christmas-mode #musica .music-card[data-accent="gold"] {
+      background-color: #fff7ed !important;
+      border-color: rgba(217, 119, 6, 0.5) !important;
+    }
+    body.christmas-mode #musica .music-card.is-featured {
+      background-color: #fffaf0 !important;
+      background-image: linear-gradient(135deg, #fffaf0 0%, #fffdf7 44%, #f0fdf4 100%) !important;
+      border-color: var(--xmas-red-700) !important;
+      box-shadow: 0 14px 30px rgba(15, 61, 43, 0.14) !important;
+    }
+    body.christmas-mode #musica .music-card:not(.is-featured) {
+      box-shadow: 0 4px 12px rgba(15, 61, 43, 0.08);
+    }
+    body.christmas-mode #musica .music-card:not(.is-featured):hover {
+      border-color: var(--xmas-red-700) !important;
+      box-shadow: 0 12px 24px rgba(185, 28, 28, 0.18);
+    }
+    body.christmas-mode #musica .music-card .music-dot {
+      background-color: var(--xmas-red-600);
+    }
+    body.christmas-mode #musica .music-card .music-badge {
+      background-color: var(--xmas-gold-200);
+      color: #713f12;
+      border-color: rgba(180, 83, 9, 0.4);
+    }
+    body.christmas-mode #musica .music-card.is-featured .music-badge {
+      background-color: var(--xmas-red-700);
+      color: #fff8ec;
+      border-color: var(--xmas-red-900);
+    }
+    body.christmas-mode #musica .music-card .music-quote {
+      background: linear-gradient(135deg, #fee2e2 0%, #fffaf0 50%, #dcfce7 100%);
+      border-color: rgba(180, 83, 9, 0.35);
+      border-left-color: var(--xmas-red-700);
+      color: var(--xmas-pine-800);
+    }
+    body.christmas-mode #musica .music-card .music-footer {
+      border-top-color: rgba(180, 83, 9, 0.3);
+      color: var(--xmas-muted);
+    }
+    body.christmas-mode #musica .music-card .music-footer-icon {
+      color: var(--xmas-red-700);
+    }
+    body.christmas-mode #musica .music-thumb-play {
+      color: var(--xmas-red-700);
+      background: #fffaf0;
+    }
+
+    /* Valores */
+    body.christmas-mode #valores {
+      background-image: linear-gradient(135deg, #fef2f2 0%, #fffdf7 48%, #dcfce7 100%) !important;
+      border-color: var(--xmas-pine-700) !important;
+    }
+    body.christmas-mode #valores .card-hover {
+      background-color: var(--xmas-cream) !important;
+      border-color: rgba(185, 28, 28, 0.32) !important;
+    }
+    body.christmas-mode #valores .card-hover:nth-child(2) {
+      background-color: #f0fdf4 !important;
+      border-color: rgba(22, 101, 52, 0.32) !important;
+    }
+    body.christmas-mode #valores .card-hover:nth-child(3) {
+      background-color: #fff7ed !important;
+      border-color: rgba(217, 119, 6, 0.42) !important;
+    }
+    body.christmas-mode #valores .card-hover:nth-child(1) [class~="bg-custard-200"] { background-color: #fecaca !important; }
+    body.christmas-mode #valores .card-hover:nth-child(2) [class~="bg-custard-200"] { background-color: #bbf7d0 !important; }
+    body.christmas-mode #valores .card-hover:nth-child(3) [class~="bg-custard-200"] { background-color: var(--xmas-gold-200) !important; }
+
+    /* Galería: tarjetas de Karla en paleta navideña; las de Purin conservan la suya */
+    body.christmas-mode #galeria {
+      background-image: linear-gradient(135deg, #f0fdf4 0%, #fffdf7 50%, #fef2f2 100%) !important;
+      border-color: var(--xmas-pine-700) !important;
+    }
+    body.christmas-mode #galeria [class~="border-custard-200"]:not(.purin-keep):not(.purin-keep *) {
+      border-color: rgba(180, 83, 9, 0.32) !important;
+    }
+    body.christmas-mode #galeria .inline-flex[class~="bg-custard-200"] {
+      background-color: var(--xmas-red-700) !important;
+      color: #fff8ec !important;
+      border-color: var(--xmas-red-900) !important;
+    }
+    body.christmas-mode #galeria span[class~="bg-custard-50"] {
+      background-color: var(--xmas-pine-100) !important;
+      border-color: rgba(22, 101, 52, 0.3) !important;
+      color: var(--xmas-pine-700) !important;
+    }
+    body.christmas-mode #galeria .card-hover:not(.purin-keep) {
+      background-color: var(--xmas-cream) !important;
+      border-color: rgba(185, 28, 28, 0.38) !important;
+    }
+    body.christmas-mode #galeria .card-hover:nth-child(even):not(.purin-keep) {
+      background-color: #f0fdf4 !important;
+      border-color: rgba(22, 101, 52, 0.36) !important;
+    }
+    body.christmas-mode #galeria .card-hover:not(.purin-keep) span[class~="bg-amber-200"],
+    body.christmas-mode #galeria .card-hover:not(.purin-keep) span[class~="bg-custard-300"] {
+      background-color: var(--xmas-red-100) !important;
+      color: var(--xmas-red-800) !important;
+    }
+    body.christmas-mode #galeria .card-hover:nth-child(even):not(.purin-keep) span[class~="bg-amber-200"],
+    body.christmas-mode #galeria .card-hover:nth-child(even):not(.purin-keep) span[class~="bg-custard-300"] {
+      background-color: var(--xmas-pine-100) !important;
+      color: var(--xmas-pine-700) !important;
+    }
+    body.christmas-mode #galeria .card-hover.purin-keep {
+      background-color: #fffdf5 !important;
+      background-image: none !important;
+      border-color: #fde68a !important;
+    }
+
+    /* Cartitas */
+    body.christmas-mode #cartas-navidad {
+      background-image: linear-gradient(135deg, #fee2e2 0%, #fffaf0 46%, #dcfce7 100%) !important;
+      border-color: var(--xmas-red-700) !important;
+    }
+    body.christmas-mode .xmas-letter-paper {
+      background-image: linear-gradient(135deg, #fffaf0 0%, #ffffff 50%, #f0fdf4 100%) !important;
+      border-color: var(--xmas-pine-700) !important;
+    }
+    body.christmas-mode .xmas-letter-paper [class~="border-custard-300"] {
+      border-color: rgba(180, 83, 9, 0.32) !important;
+    }
+
+    /* Notitas: limpia y en paleta navideña */
+    body.christmas-mode #notas {
+      background-image: linear-gradient(135deg, #fffaf0 0%, #fffdf7 44%, #f0fdf4 100%) !important;
+      border-color: var(--xmas-pine-700) !important;
+    }
+    body.christmas-mode #notesLockedView > div:first-child {
+      background-color: var(--xmas-red-100) !important;
+      border-color: var(--xmas-red-700) !important;
+    }
+    body.christmas-mode #notesLockedView [class~="bg-custard-100"] {
+      background-color: #f0fdf4 !important;
+      border-color: rgba(22, 101, 52, 0.28) !important;
+    }
+    body.christmas-mode #notesPassInput,
+    body.christmas-mode #notas select,
+    body.christmas-mode #notas input[type="text"],
+    body.christmas-mode #notas textarea {
+      background-color: var(--xmas-ivory) !important;
+      border-color: rgba(180, 83, 9, 0.55) !important;
+      color: var(--xmas-pine-800) !important;
+    }
+    body.christmas-mode #notesPassInput:focus,
+    body.christmas-mode #notas select:focus,
+    body.christmas-mode #notas input:focus,
+    body.christmas-mode #notas textarea:focus {
+      border-color: var(--xmas-red-700) !important;
+      --tw-ring-color: rgba(185, 28, 28, 0.18) !important;
+    }
+    body.christmas-mode #notesUnlockedView [class~="border-custard-200"] {
+      border-color: rgba(22, 101, 52, 0.25) !important;
+    }
+    body.christmas-mode #notesUnlockedView > div[class~="bg-custard-50"] {
+      background-color: #f0fdf4 !important;
+      border-color: rgba(22, 101, 52, 0.28) !important;
+    }
+    body.christmas-mode #notas .note-filter-btn:not([class~="bg-custard-300"]) {
+      background-color: var(--xmas-ivory) !important;
+      border-color: rgba(22, 101, 52, 0.45) !important;
+      color: var(--xmas-pine-700) !important;
+    }
+    body.christmas-mode #notas .note-filter-btn:not([class~="bg-custard-300"]):hover {
+      background-color: var(--xmas-pine-100) !important;
+    }
+    body.christmas-mode #notas .note-filter-btn[class~="bg-custard-300"] {
+      background-color: var(--xmas-red-700) !important;
+      border-color: var(--xmas-red-900) !important;
+      color: #fff8ec !important;
+    }
+    body.christmas-mode #notesGrid > div[class~="bg-custard-100/90"] {
+      background-color: var(--xmas-red-50) !important;
+      border-color: #fca5a5 !important;
+    }
+    body.christmas-mode #notesGrid > div[class~="bg-rose-50/90"] {
+      background-color: #f0fdf4 !important;
+      border-color: #86efac !important;
+    }
+    body.christmas-mode #notesGrid > div[class~="from-custard-100"][class~="to-holly-mint/40"] {
+      background-image: linear-gradient(135deg, #fef3c7 0%, #fffdf7 48%, #dcfce7 100%) !important;
+      border-color: rgba(180, 83, 9, 0.45) !important;
+    }
+    body.christmas-mode #notesGrid .bg-amber-200.text-amber-900 {
+      background-color: var(--xmas-red-700) !important;
+      color: #fff8ec !important;
+    }
+    body.christmas-mode #notesGrid .bg-rose-200.text-rose-900 {
+      background-color: var(--xmas-pine-700) !important;
+      color: #f0fdf4 !important;
+    }
+    body.christmas-mode #notesGrid .bg-holly-mint.text-holly-pine {
+      background-color: var(--xmas-gold-200) !important;
+      color: #713f12 !important;
+    }
+    body.christmas-mode #notesGrid span[class~="bg-custard-300"] {
+      background-color: var(--xmas-red-700) !important;
+      color: #fff8ec !important;
+    }
+    body.christmas-mode #notesGrid [class~="border-black/10"] {
+      border-color: rgba(22, 101, 52, 0.16) !important;
+    }
+    body.christmas-mode #notesGrid [class~="bg-white/95"] {
+      background-color: var(--xmas-ivory) !important;
+      border-color: rgba(22, 101, 52, 0.25) !important;
+    }
+    body.christmas-mode .reply-thread { border-left-color: rgba(22, 101, 52, 0.28); }
+    body.christmas-mode .reply-item::before { border-top-color: rgba(22, 101, 52, 0.28); }
+
+    /* Modales y toast */
+    body.christmas-mode #xmasGiftModal,
+    body.christmas-mode #editNoteModal {
+      background-color: rgba(5, 46, 22, 0.72) !important;
+    }
+    body.christmas-mode #xmasGiftModal > div {
+      background-image: linear-gradient(135deg, #fef2f2 0%, #fffdf7 46%, #dcfce7 100%) !important;
+    }
+    body.christmas-mode #xmasGiftModal [class~="bg-custard-50"] {
+      background-color: #f0fdf4 !important;
+      border-color: rgba(22, 101, 52, 0.25) !important;
+    }
+    body.christmas-mode #xmasGiftModal a.btn-squish {
+      background-color: var(--xmas-pine-700) !important;
+      color: #fff8ec !important;
+      border-color: var(--xmas-pine-900) !important;
+      box-shadow: 0 3px 0 var(--xmas-pine-900) !important;
+    }
+    body.christmas-mode #xmasGiftModal a.btn-squish:hover {
+      background-color: var(--xmas-pine-800) !important;
+    }
+    body.christmas-mode #editNoteModal > div {
+      background-image: linear-gradient(135deg, #fffaf0 0%, #fffdf7 48%, #f0fdf4 100%) !important;
+      border-color: var(--xmas-pine-700) !important;
+    }
+    body.christmas-mode #editNoteModal [class~="border-custard-200"] {
+      border-color: rgba(22, 101, 52, 0.22) !important;
+    }
+    body.christmas-mode #editNoteModal select,
+    body.christmas-mode #editNoteModal textarea {
+      background-color: var(--xmas-ivory) !important;
+      border-color: rgba(180, 83, 9, 0.55) !important;
+      color: var(--xmas-pine-800) !important;
+    }
+    body.christmas-mode #cleanToast {
+      background-color: var(--xmas-cream);
+      border-color: var(--xmas-pine-700);
+      color: var(--xmas-pine-800);
+      box-shadow: 0 8px 24px rgba(15, 61, 43, 0.18);
+    }
+
+    /* Pie de página */
+    body.christmas-mode footer {
+      background: linear-gradient(95deg, #0f3d2b 0%, #14532d 55%, #7f1d1d 100%) !important;
+      border-top-color: rgba(253, 230, 138, 0.5) !important;
+      color: #d1fae5 !important;
+    }
+    body.christmas-mode footer .text-cocoa { color: #fff8ec !important; }
+    body.christmas-mode footer .text-holly-red { color: var(--xmas-gold-200) !important; }
+
+    @media (prefers-reduced-motion: reduce) {
+      .fairy-bulb, .gift-wiggle:hover { animation: none; }
+      .music-card.is-featured { animation: none; }
+      #snowCanvas { display: none; }
+    }
   </style>
 </head>
-<body class="font-body selection:bg-custard-300 selection:text-cocoa-dark min-h-screen flex flex-col justify-between">
+<body class="christmas-mode font-body selection:bg-custard-300 selection:text-cocoa-dark min-h-screen flex flex-col justify-between">
+
+  <!-- Soft Falling Snow Canvas (only visible in Christmas Mode) -->
+  <canvas id="snowCanvas" aria-hidden="true"></canvas>
 
   <!-- ========================================== -->
   <!-- NAVBAR                                     -->
   <!-- ========================================== -->
   <header class="sticky top-0 z-50 bg-[#fff9ec]/90 backdrop-blur-md border-b border-custard-300/80 shadow-xs">
-    <div class="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-2">
       
       <!-- Brand & Dedication -->
-      <a href="#inicio" class="flex items-center gap-3">
-        <div class="w-10 h-10 rounded-full bg-custard-200 border-2 border-cocoa flex items-center justify-center overflow-hidden p-0.5 shadow-inner">
-          <img src="images/vecteezy_cute-pompompurin-sanrio_54755124.jpg" alt="Pompompurin Icon" class="w-full h-full object-contain" />
+      <a href="#inicio" class="flex items-center gap-3 shrink-0">
+        <div class="relative w-10 h-10">
+          <!-- Mini Santa Hat (Christmas mode) -->
+          <svg class="nav-santa-hat xmas-only" viewBox="0 0 100 76" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path d="M16 56 C18 28, 44 10, 74 16 C82 18, 86 26, 86 34 C80 30, 72 28, 66 31 C68 40, 72 48, 72 56 Z" fill="#c81e1e" stroke="#4a231c" stroke-width="5" stroke-linejoin="round"/>
+            <rect x="8" y="48" width="72" height="19" rx="9.5" fill="#fff9ec" stroke="#4a231c" stroke-width="5"/>
+            <circle cx="84" cy="36" r="10" fill="#fff9ec" stroke="#4a231c" stroke-width="5"/>
+          </svg>
+          <div class="purin-keep w-10 h-10 rounded-full bg-custard-200 border-2 border-cocoa flex items-center justify-center overflow-hidden p-0.5 shadow-inner">
+            <img src="images/vecteezy_cute-pompompurin-sanrio_54755124.jpg" alt="Pompompurin Icon" class="w-full h-full object-contain" />
+          </div>
         </div>
         <div class="flex flex-col">
           <span class="font-title font-bold text-cocoa text-sm sm:text-base leading-tight">
             Karla &amp; Rome
           </span>
           <span class="text-[11px] font-medium text-cocoa-light">
-            Detalle especial de Rome 🍮
+            Detalle especial de Rome <span class="xmas-only-inline">🎄</span><span id="classicBrandEmoji" class="hidden">🍮</span>
           </span>
         </div>
       </a>
 
       <!-- Quick Nav Links -->
-      <nav class="flex items-center gap-2 sm:gap-4 text-xs sm:text-sm font-semibold text-cocoa">
+      <nav class="flex items-center gap-1.5 sm:gap-3 text-xs sm:text-sm font-semibold text-cocoa">
+        <span class="hidden md:inline-flex"><a href="#navidad" class="xmas-only-inline hover:text-holly-red transition-colors items-center gap-1">🎄 Navidad</a></span>
         <a href="#planes" class="hover:text-caramel transition-colors hidden sm:inline">Planes</a>
         <a href="#musica" class="hover:text-caramel transition-colors hidden sm:inline">Música</a>
         <a href="#galeria" class="hover:text-caramel transition-colors hidden sm:inline">Purin</a>
-        <a href="#notas" class="hover:text-caramel transition-colors hidden sm:inline">Notas</a>
-        <a href="#mensaje" class="btn-squish bg-custard-300 hover:bg-custard-400 text-cocoa font-title font-bold px-4 py-2 rounded-full border border-cocoa flex items-center gap-1.5">
+        <a href="#notas" class="hover:text-caramel transition-colors hidden sm:inline">Mensajes</a>
+        <button id="xmasToggleBtn" onclick="toggleChristmasMode()" title="Activar o desactivar Modo Navidad" class="btn-squish bg-holly-soft hover:bg-red-200 text-holly-red font-title font-bold px-2.5 sm:px-3 py-1.5 rounded-full border border-cocoa text-[11px] sm:text-xs flex items-center gap-1">
+          <span id="xmasToggleIcon">🎄</span>
+          <span id="xmasToggleLabel" class="hidden sm:inline">Navidad</span>
+        </button>
+        <a href="#cartas-navidad" class="xmas-only-inline btn-squish bg-custard-300 hover:bg-custard-400 text-cocoa font-title font-bold px-3 sm:px-4 py-1.5 sm:py-2 rounded-full border border-cocoa flex items-center gap-1.5 text-xs sm:text-sm">
           <span class="material-symbols-outlined text-base">mail</span>
-          <span>Mensaje de Rome</span>
+          <span class="hidden sm:inline">Mensaje de Rome</span>
         </a>
       </nav>
 
+    </div>
+
+    <!-- Twinkling Christmas Lights Garland -->
+    <div id="christmasLights" class="fairy-lights-bar xmas-only" aria-hidden="true">
+      <div class="fairy-wire"></div>
+      <div class="fairy-bulbs" id="fairyBulbsRow"></div>
     </div>
   </header>
 
@@ -121,11 +1326,22 @@
   <main class="flex-grow max-w-5xl w-full mx-auto px-4 sm:px-6 py-8 sm:py-12 space-y-12">
     
     <section id="inicio" class="bg-gradient-to-br from-custard-100 via-white to-custard-200 rounded-3xl p-6 sm:p-10 border-2 border-cocoa shadow-[0_10px_25px_rgba(89,33,0,0.08)] relative overflow-hidden">
+      <div class="xmas-deco xmas-baubles" aria-hidden="true">
+        <span class="xmas-bauble xmas-bauble-red"></span>
+        <span class="xmas-bauble xmas-bauble-gold"></span>
+        <span class="xmas-bauble xmas-bauble-green"></span>
+      </div>
       
       <!-- Subtle top badge -->
-      <div class="inline-flex items-center gap-2 bg-white/90 px-3.5 py-1 rounded-full border border-custard-400 shadow-xs text-xs font-semibold text-cocoa mb-4">
-        <span>🍮</span>
-        <span>Para Karla con mucho cariño</span>
+      <div class="flex flex-wrap items-center gap-2 mb-4">
+        <div class="inline-flex items-center gap-2 bg-white/90 px-3.5 py-1 rounded-full border border-custard-400 shadow-xs text-xs font-semibold text-cocoa">
+          <span>🍮</span>
+          <span>Para Karla con mucho cariño</span>
+        </div>
+        <div class="xmas-only-inline items-center gap-1.5 bg-holly-soft px-3 py-1 rounded-full border border-holly-red/40 shadow-xs text-xs font-bold text-holly-red">
+          <span>🎄</span>
+          <span>Edición Especial de Navidad</span>
+        </div>
       </div>
 
       <div class="grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
@@ -133,7 +1349,7 @@
         <!-- Left: Sincere Love Message (Not cheesy, but real) -->
         <div class="md:col-span-7 space-y-4">
           <h1 class="font-title font-extrabold text-cocoa text-3xl sm:text-4xl leading-tight">
-            Un detalle para ti, Karla ✨
+            Un detalle para ti, Karla ✨ <span class="xmas-only-inline ml-1 align-middle text-2xl sm:text-3xl" aria-hidden="true">🎄</span>
           </h1>
 
           <p class="font-body text-cocoa-light text-base sm:text-lg leading-relaxed">
@@ -146,7 +1362,7 @@
 
           <!-- Interactive Actions -->
           <div class="flex flex-wrap items-center gap-3 pt-2">
-            <button onclick="interactPurin(event)" class="btn-squish bg-custard-300 hover:bg-custard-400 text-cocoa font-title font-bold text-sm px-5 py-2.5 rounded-full border-2 border-cocoa flex items-center gap-2">
+            <button onclick="interactPurin(event)" class="purin-keep btn-squish bg-custard-300 hover:bg-custard-400 text-cocoa font-title font-bold text-sm px-5 py-2.5 rounded-full border-2 border-cocoa flex items-center gap-2">
               <span class="text-lg">🍮</span>
               <span>Saludar a Purin</span>
             </button>
@@ -166,15 +1382,28 @@
 
         <!-- Right: Pompompurin Interactive Figure -->
         <div class="md:col-span-5 flex flex-col items-center justify-center">
-          <div class="bg-white rounded-3xl p-6 border-2 border-cocoa shadow-md text-center max-w-xs w-full relative">
+          <div class="purin-keep bg-white rounded-3xl p-6 border-2 border-cocoa shadow-md text-center max-w-xs w-full relative">
             
             <div class="text-[11px] font-bold text-cocoa-light uppercase tracking-wider mb-2">
               Pompompurin • Toca para interactuar
             </div>
 
-            <!-- Image with interactive trigger -->
-            <div onclick="interactPurin(event)" class="cursor-pointer group flex items-center justify-center p-2 rounded-2xl bg-custard-50 hover:bg-custard-100 transition-all">
-              <img id="purinHeroImage" src="images/vecteezy_cute-pompompurin-sanrio_54755124.jpg" alt="Pompompurin" class="w-48 h-48 object-contain filter drop-shadow-sm group-hover:scale-105 transition-transform duration-200" />
+            <!-- Image with interactive trigger + Christmas Santa Hat -->
+            <div onclick="interactPurin(event)" class="cursor-pointer group flex items-center justify-center p-2 pt-7 rounded-2xl bg-custard-50 hover:bg-custard-100 transition-all overflow-visible">
+              <div class="purin-figure-wrap">
+                <!-- Hand-drawn Santa Hat SVG matching Pompompurin's cocoa outline -->
+                <svg id="purinSantaHat" class="purin-santa-hat xmas-only" viewBox="0 0 120 88" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                  <!-- Red hat body drooping softly to the right -->
+                  <path d="M18 60 C20 26, 50 8, 86 15 C98 18, 105 29, 104 42 C96 36, 86 33, 76 38 C80 48, 82 55, 82 60 Z" fill="#c81e1e" stroke="#4a231c" stroke-width="5.5" stroke-linejoin="round" stroke-linecap="round"/>
+                  <!-- Soft highlight on red felt -->
+                  <path d="M32 45 C37 29, 53 20, 71 21" stroke="#f87171" stroke-width="4" stroke-linecap="round" opacity="0.55"/>
+                  <!-- Fluffy white-cream brim -->
+                  <path d="M14 55 C16 49, 26 49, 32 52 C38 48, 50 48, 56 52 C62 48, 74 48, 80 52 C88 52, 92 61, 86 68 C81 73, 71 72, 65 69 C58 73, 46 73, 40 69 C32 73, 21 73, 15 68 C10 64, 10 58, 14 55 Z" fill="#fff9ec" stroke="#4a231c" stroke-width="5" stroke-linejoin="round"/>
+                  <!-- Fluffy pom-pom -->
+                  <circle cx="101" cy="45" r="12" fill="#fff9ec" stroke="#4a231c" stroke-width="5"/>
+                </svg>
+                <img id="purinHeroImage" src="images/vecteezy_cute-pompompurin-sanrio_54755124.jpg" alt="Pompompurin" class="w-48 h-48 object-contain mix-blend-multiply filter drop-shadow-sm group-hover:scale-105 transition-transform duration-200 relative z-[1]" />
+              </div>
             </div>
 
             <!-- Speech bubble -->
@@ -193,14 +1422,93 @@
     </section>
 
     <!-- ========================================== -->
+    <!-- NAVIDAD: CUENTA REGRESIVA Y REGALO         -->
+    <!-- ========================================== -->
+    <section id="navidad" class="xmas-only bg-gradient-to-br from-[#fff5f5] via-[#fffdf5] to-[#f0fdf4] rounded-3xl p-6 sm:p-8 border-2 border-holly-red/70 shadow-[0_10px_25px_rgba(185,28,28,0.10)] relative overflow-hidden">
+      <div class="xmas-deco xmas-baubles" aria-hidden="true">
+        <span class="xmas-bauble xmas-bauble-red"></span>
+        <span class="xmas-bauble xmas-bauble-gold"></span>
+        <span class="xmas-bauble xmas-bauble-green"></span>
+      </div>
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center relative z-10">
+
+        <!-- Left: Live Countdown -->
+        <div class="lg:col-span-7 space-y-4">
+          <div class="inline-flex items-center gap-1.5 bg-holly-mint text-holly-pine px-3 py-1 rounded-full text-xs font-bold border border-holly-pine/30">
+            <span>🎄</span>
+            <span id="xmasCountdownBadge">Rumbo a Navidad</span>
+          </div>
+
+          <h2 id="xmasCountdownHeadline" class="font-title font-bold text-cocoa text-2xl sm:text-3xl leading-snug">
+            Nuestra cuenta regresiva de Navidad ✨
+          </h2>
+
+          <p id="xmasCountdownSub" class="text-sm text-cocoa-light leading-relaxed">
+            Cada día contigo es el mejor regalo, Karla. Falta poquito para Navidad y te dejé una cartita especial aquí al lado.
+          </p>
+
+          <!-- Countdown Timer Boxes -->
+          <div id="xmasTimerGrid" class="grid grid-cols-4 gap-2.5 sm:gap-3 pt-1 max-w-md">
+            <div class="bg-white rounded-2xl border-2 border-holly-red/40 p-2.5 sm:p-3 text-center shadow-xs">
+              <div id="cdDays" class="font-title font-extrabold text-holly-red text-xl sm:text-3xl leading-none">--</div>
+              <div class="text-[10px] sm:text-xs font-bold text-cocoa-light uppercase tracking-wider mt-1">Días</div>
+            </div>
+            <div class="bg-white rounded-2xl border-2 border-holly-pine/40 p-2.5 sm:p-3 text-center shadow-xs">
+              <div id="cdHours" class="font-title font-extrabold text-holly-pine text-xl sm:text-3xl leading-none">--</div>
+              <div class="text-[10px] sm:text-xs font-bold text-cocoa-light uppercase tracking-wider mt-1">Horas</div>
+            </div>
+            <div class="bg-white rounded-2xl border-2 border-custard-400 p-2.5 sm:p-3 text-center shadow-xs">
+              <div id="cdMinutes" class="font-title font-extrabold text-caramel text-xl sm:text-3xl leading-none">--</div>
+              <div class="text-[10px] sm:text-xs font-bold text-cocoa-light uppercase tracking-wider mt-1">Min</div>
+            </div>
+            <div class="bg-white rounded-2xl border-2 border-cocoa/30 p-2.5 sm:p-3 text-center shadow-xs">
+              <div id="cdSeconds" class="font-title font-extrabold text-cocoa text-xl sm:text-3xl leading-none">--</div>
+              <div class="text-[10px] sm:text-xs font-bold text-cocoa-light uppercase tracking-wider mt-1">Seg</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: Special Christmas Gift Letter Card (se activa el 25 de diciembre a las 00:00) -->
+        <div class="lg:col-span-5 flex justify-center">
+          <button id="xmasGiftBtn" onclick="openChristmasGiftModal()" class="gift-locked w-full max-w-xs bg-white rounded-3xl p-5 border-2 border-dashed border-holly-red/60 shadow-md text-center space-y-3 hover:border-solid transition-all cursor-pointer">
+            <div id="xmasGiftIcon" class="w-16 h-16 mx-auto rounded-2xl bg-gradient-to-br from-holly-soft to-custard-200 border-2 border-cocoa flex items-center justify-center text-4xl shadow-inner">
+              🔒
+            </div>
+            <div>
+              <span id="xmasGiftTag" class="text-[10px] font-bold uppercase tracking-wider bg-holly-soft text-holly-red px-2.5 py-0.5 rounded-full">
+                Sorpresa especial
+              </span>
+              <h3 id="xmasGiftTitle" class="font-title font-bold text-cocoa text-base sm:text-lg mt-2">
+                Regalito de Navidad para ti
+              </h3>
+              <p id="xmasGiftDesc" class="text-xs text-cocoa-light mt-1">
+                Esta cartita se abrirá el 25 de diciembre a las 00:00.
+              </p>
+            </div>
+            <span id="xmasGiftAction" class="btn-squish inline-flex items-center gap-1.5 bg-custard-200 hover:bg-custard-300 text-cocoa font-title font-bold text-xs px-5 py-2.5 rounded-full border border-cocoa">
+              <span id="xmasGiftActionIcon">🔒</span>
+              <span id="xmasGiftActionLabel">Se abre el 25 a las 00:00</span>
+            </span>
+          </button>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ========================================== -->
     <!-- REAL PLANS / DATE ROULETTE                 -->
     <!-- ========================================== -->
     <section id="planes" class="bg-white rounded-3xl p-6 sm:p-8 border-2 border-cocoa shadow-sm space-y-6">
+      <div class="xmas-deco xmas-baubles" aria-hidden="true">
+        <span class="xmas-bauble xmas-bauble-red"></span>
+        <span class="xmas-bauble xmas-bauble-gold"></span>
+        <span class="xmas-bauble xmas-bauble-green"></span>
+      </div>
       
       <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-custard-200 pb-4">
         <div>
-          <h2 class="font-title font-bold text-cocoa text-2xl sm:text-3xl flex items-center gap-2">
-            <span>¿Qué hacemos la próxima vez? 🎡</span>
+          <h2 class="font-title font-bold text-cocoa text-2xl sm:text-3xl">
+            ¿Qué hacemos la próxima vez? 🎡 <span class="xmas-only-inline align-middle" aria-hidden="true">🎄</span>
           </h2>
           <p class="text-cocoa-light text-sm mt-1">
             Planes reales para salir o pasarla bien juntos cuando nos veamos:
@@ -284,12 +1592,18 @@
     <!-- CANCIONES QUE ME RECUERDAN A TI (VIDEOS)   -->
     <!-- ========================================== -->
     <section id="musica" class="bg-white rounded-3xl p-6 sm:p-8 border-2 border-cocoa shadow-sm space-y-6">
+      <div class="xmas-deco xmas-baubles" aria-hidden="true">
+        <span class="xmas-bauble xmas-bauble-red"></span>
+        <span class="xmas-bauble xmas-bauble-gold"></span>
+        <span class="xmas-bauble xmas-bauble-green"></span>
+      </div>
       
       <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-custard-200 pb-4">
         <div>
           <div class="inline-flex items-center gap-1.5 bg-custard-200 text-cocoa px-3 py-1 rounded-full text-xs font-bold border border-custard-400 mb-2">
             <span>🎵</span>
             <span>Nuestra Música</span>
+            <span class="xmas-only-inline" aria-hidden="true">🎄</span>
           </div>
           <h2 class="font-title font-bold text-cocoa text-2xl sm:text-3xl flex items-center gap-2">
             tu sabes que la musica es una parte de mi y en esa parte de mi tambien estas tu 🎧
@@ -299,113 +1613,140 @@
           </p>
         </div>
         <div class="shrink-0 flex items-center gap-2 text-xs font-semibold text-cocoa-light bg-custard-50 px-3 py-1.5 rounded-full border border-custard-200">
-          <span>▶️</span>
-          <span>Videos listos para reproducir</span>
+          <span>🎧</span>
+          <span>Toca una para ponerla en grande</span>
+          <span class="xmas-only-inline" aria-hidden="true">❄️</span>
         </div>
       </div>
 
-      <!-- Videos Cards Grid (Archivos MP4 locales listos para GitHub) -->
-      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-        
-        <!-- Video 1: Hamilton - GRACIAS X APARECER -->
-        <div class="card-hover bg-custard-50/80 rounded-2xl border-2 border-cocoa p-4 sm:p-5 flex flex-col justify-between shadow-xs">
-          <div>
-            <div class="aspect-video w-full rounded-xl overflow-hidden bg-black border border-cocoa/20 shadow-inner mb-3.5 relative">
-              <video class="w-full h-full object-cover" controls playsinline preload="metadata">
-                <source src="videos/hamilton_gracias_x_aparecer.mp4" type="video/mp4">
-                Tu navegador no soporta el video.
-              </video>
+      <!-- Música: canción grande + selector de las otras 3 -->
+      <div id="musicShowcase" class="space-y-5" data-featured="naufrago">
+        <div id="musicFeatured">
+          <!-- Canción grande: Hamilton, Yelex, Danilo - NAUFRAGO -->
+          <article class="music-card is-featured bg-custard-50/80 rounded-2xl border-2 border-cocoa shadow-xs" data-song="naufrago" data-title="NAUFRAGO" data-artist="Hamilton, Yelex, Danilo" data-accent="gold" aria-current="true">
+            <div class="music-card-body">
+              <div class="music-media">
+                <video class="w-full h-full object-cover" controls playsinline preload="metadata" poster="images/music/naufrago_poster.jpg">
+                  <source src="videos/naufrago_para_karla.mp4" type="video/mp4">
+                  Tu navegador no soporta el video.
+                </video>
+                <div class="music-thumb-overlay" aria-hidden="true">
+                  <span class="music-thumb-play">▶</span>
+                  <span class="music-thumb-label">Poner en grande</span>
+                </div>
+              </div>
+
+              <div class="music-info">
+                <div class="music-head">
+                  <div class="music-meta">
+                    <span class="music-artist"><span class="music-dot"></span>Hamilton, Yelex, Danilo</span>
+                    <span class="music-badge">Canción Especial</span>
+                  </div>
+                  <h3 class="music-title">NAUFRAGO 🎧</h3>
+                </div>
+                <p class="music-quote">"Desde que tú estás, la vibra me cambió<br>Tuyo soy yo, me pinto solo con usted, amor"</p>
+              </div>
             </div>
 
-            <div class="flex items-center justify-between text-xs text-cocoa-light font-bold mb-1">
-              <span class="flex items-center gap-1">
-                <span class="w-2 h-2 rounded-full bg-amber-500"></span>
-                Hamilton
-              </span>
-              <span class="bg-custard-200 text-cocoa px-2 py-0.5 rounded-full text-[11px] font-semibold">Canción Especial</span>
+            <div class="music-footer">
+              <span>Para Karla, siempre 🎧</span>
+              <span class="music-footer-icon">🌊</span>
             </div>
-
-            <h3 class="font-title font-bold text-cocoa text-lg leading-snug">
-              GRACIAS X APARECER 🤍
-            </h3>
-
-            <p class="text-xs sm:text-sm text-cocoa-light mt-1.5 leading-relaxed font-semibold">
-              "Lo que más me gusta de ti Es que los días malos tu los vuelves mejor"
-            </p>
-          </div>
-
-          <div class="pt-3 border-t border-custard-200 mt-4 flex items-center justify-between text-xs text-cocoa-light">
-            <span>Para Karla 🍮</span>
-            <span class="text-amber-700 font-semibold">✨</span>
-          </div>
+          </article>
         </div>
 
-        <!-- Video 2: La Pantera - AMORTAL -->
-        <div class="card-hover bg-custard-50/80 rounded-2xl border-2 border-cocoa p-4 sm:p-5 flex flex-col justify-between shadow-xs">
-          <div>
-            <div class="aspect-video w-full rounded-xl overflow-hidden bg-black border border-cocoa/20 shadow-inner mb-3.5 relative">
-              <video class="w-full h-full object-cover" controls playsinline preload="metadata">
-                <source src="videos/la_pantera_amortal.mp4" type="video/mp4">
-                Tu navegador no soporta el video.
-              </video>
+        <!-- Las otras 3 canciones, pequeñas; al tocarlas suben al lugar grande -->
+        <div id="musicThumbs" role="group" aria-label="Elige una canción para escucharla en grande">
+          <!-- Hamilton - GRACIAS X APARECER -->
+          <article class="music-card bg-custard-50/80 rounded-2xl border-2 border-cocoa shadow-xs" data-song="gracias" data-title="GRACIAS X APARECER" data-artist="Hamilton" data-accent="mint" role="button" tabindex="0" aria-label="Poner GRACIAS X APARECER de Hamilton en grande">
+            <div class="music-card-body">
+              <div class="music-media">
+                <video class="w-full h-full object-cover" playsinline preload="metadata" poster="images/music/gracias_x_aparecer_poster.jpg">
+                  <source src="videos/hamilton_gracias_x_aparecer.mp4" type="video/mp4">
+                  Tu navegador no soporta el video.
+                </video>
+                <div class="music-thumb-overlay" aria-hidden="true">
+                  <span class="music-thumb-play">▶</span>
+                  <span class="music-thumb-label">Poner en grande</span>
+                </div>
+              </div>
+              <div class="music-info">
+                <div class="music-head">
+                  <div class="music-meta">
+                    <span class="music-artist"><span class="music-dot"></span>Hamilton</span>
+                    <span class="music-badge">Canción Especial</span>
+                  </div>
+                  <h3 class="music-title">GRACIAS X APARECER 🤍</h3>
+                </div>
+                <p class="music-quote">"Lo que más me gusta de ti Es que los días malos tu los vuelves mejor"</p>
+              </div>
             </div>
-
-            <div class="flex items-center justify-between text-xs text-cocoa-light font-bold mb-1">
-              <span class="flex items-center gap-1">
-                <span class="w-2 h-2 rounded-full bg-amber-500"></span>
-                La Pantera
-              </span>
-              <span class="bg-custard-200 text-cocoa px-2 py-0.5 rounded-full text-[11px] font-semibold">En repeat</span>
+            <div class="music-footer">
+              <span>Para Karla 🍮</span>
+              <span class="music-footer-icon">✨</span>
             </div>
+          </article>
 
-            <h3 class="font-title font-bold text-cocoa text-lg leading-snug">
-              AMORTAL 🎵
-            </h3>
+          <!-- La Pantera - AMORTAL -->
+          <article class="music-card bg-custard-50/80 rounded-2xl border-2 border-cocoa shadow-xs" data-song="amortal" data-title="AMORTAL" data-artist="La Pantera" data-accent="cream" role="button" tabindex="0" aria-label="Poner AMORTAL de La Pantera en grande">
+            <div class="music-card-body">
+              <div class="music-media">
+                <video class="w-full h-full object-cover" playsinline preload="metadata" poster="images/music/amortal_poster.jpg">
+                  <source src="videos/la_pantera_amortal.mp4" type="video/mp4">
+                  Tu navegador no soporta el video.
+                </video>
+                <div class="music-thumb-overlay" aria-hidden="true">
+                  <span class="music-thumb-play">▶</span>
+                  <span class="music-thumb-label">Poner en grande</span>
+                </div>
+              </div>
+              <div class="music-info">
+                <div class="music-head">
+                  <div class="music-meta">
+                    <span class="music-artist"><span class="music-dot"></span>La Pantera</span>
+                    <span class="music-badge">En repeat</span>
+                  </div>
+                  <h3 class="music-title">AMORTAL 🎵</h3>
+                </div>
+                <p class="music-quote">teamohastalamuerteymas:)</p>
+              </div>
+            </div>
+            <div class="music-footer">
+              <span>De parte de Rome ✨</span>
+              <span class="music-footer-icon">🔥</span>
+            </div>
+          </article>
 
-            <p class="text-xs sm:text-sm text-cocoa-light mt-1.5 leading-relaxed font-semibold">
-              teamohastalamuerteymas:)
-            </p>
-          </div>
-
-          <div class="pt-3 border-t border-custard-200 mt-4 flex items-center justify-between text-xs text-cocoa-light">
-            <span>De parte de Rome ✨</span>
-            <span class="text-amber-700 font-semibold">🔥</span>
-          </div>
+          <!-- Juan Luis Guerra - MI BENDICIÓN -->
+          <article class="music-card bg-custard-50/80 rounded-2xl border-2 border-cocoa shadow-xs" data-song="bendicion" data-title="Mi Bendición" data-artist="Juan Luis Guerra" data-accent="gold" role="button" tabindex="0" aria-label="Poner Mi Bendición de Juan Luis Guerra en grande">
+            <div class="music-card-body">
+              <div class="music-media">
+                <video class="w-full h-full object-cover" playsinline preload="metadata" poster="images/music/mi_bendicion_poster.jpg">
+                  <source src="videos/juan_luis_guerra_mi_bendicion.mp4" type="video/mp4">
+                  Tu navegador no soporta el video.
+                </video>
+                <div class="music-thumb-overlay" aria-hidden="true">
+                  <span class="music-thumb-play">▶</span>
+                  <span class="music-thumb-label">Poner en grande</span>
+                </div>
+              </div>
+              <div class="music-info">
+                <div class="music-head">
+                  <div class="music-meta">
+                    <span class="music-artist"><span class="music-dot"></span>Juan Luis Guerra</span>
+                    <span class="music-badge">Canción para ti</span>
+                  </div>
+                  <h3 class="music-title">Mi Bendición 🌸</h3>
+                </div>
+                <p class="music-quote">"Dicen que las flores no dejaban de cantar tu nombre... eres mi bendición."</p>
+              </div>
+            </div>
+            <div class="music-footer">
+              <span>Para Karla con amor 💛</span>
+              <span class="music-footer-icon">🌺</span>
+            </div>
+          </article>
         </div>
-
-        <!-- Video 3: Juan Luis Guerra - MI BENDICIÓN -->
-        <div class="card-hover bg-custard-50/80 rounded-2xl border-2 border-cocoa p-4 sm:p-5 flex flex-col justify-between shadow-xs">
-          <div>
-            <div class="aspect-video w-full rounded-xl overflow-hidden bg-black border border-cocoa/20 shadow-inner mb-3.5 relative">
-              <video class="w-full h-full object-cover" controls playsinline preload="metadata">
-                <source src="videos/juan_luis_guerra_mi_bendicion.mp4" type="video/mp4">
-                Tu navegador no soporta el video.
-              </video>
-            </div>
-
-            <div class="flex items-center justify-between text-xs text-cocoa-light font-bold mb-1">
-              <span class="flex items-center gap-1">
-                <span class="w-2 h-2 rounded-full bg-amber-500"></span>
-                Juan Luis Guerra
-              </span>
-              <span class="bg-custard-200 text-cocoa px-2 py-0.5 rounded-full text-[11px] font-semibold">Canción para ti</span>
-            </div>
-
-            <h3 class="font-title font-bold text-cocoa text-lg leading-snug">
-              Mi Bendición 🌸
-            </h3>
-
-            <p class="text-xs sm:text-sm text-cocoa-light mt-1.5 leading-relaxed font-semibold">
-              "Dicen que las flores no dejaban de cantar tu nombre... eres mi bendición."
-            </p>
-          </div>
-
-          <div class="pt-3 border-t border-custard-200 mt-4 flex items-center justify-between text-xs text-cocoa-light">
-            <span>Para Karla con amor 💛</span>
-            <span class="text-amber-700 font-semibold">🌺</span>
-          </div>
-        </div>
-
       </div>
 
     </section>
@@ -413,11 +1754,20 @@
     <!-- ========================================== -->
     <!-- WHAT ROME VALUES ABOUT KARLA (GENUINE)     -->
     <!-- ========================================== -->
-    <section class="bg-gradient-to-br from-white to-custard-50 rounded-3xl p-6 sm:p-8 border-2 border-cocoa shadow-sm space-y-6">
+    <section id="valores" class="bg-gradient-to-br from-white to-custard-50 rounded-3xl p-6 sm:p-8 border-2 border-cocoa shadow-sm space-y-6">
+      <div class="xmas-deco xmas-baubles" aria-hidden="true">
+        <span class="xmas-bauble xmas-bauble-red"></span>
+        <span class="xmas-bauble xmas-bauble-gold"></span>
+        <span class="xmas-bauble xmas-bauble-green"></span>
+      </div>
       
       <div>
+        <div class="xmas-only-inline items-center gap-1.5 bg-holly-soft text-holly-red px-3 py-1 rounded-full text-xs font-bold border border-holly-red/30 mb-2">
+          <span>🎄</span>
+          <span>Especial de Navidad</span>
+        </div>
         <h2 class="font-title font-bold text-cocoa text-2xl sm:text-3xl">
-          Lo que de verdad valoro de ti 💛
+          Lo que de verdad valoro de ti 💛 <span class="xmas-only-inline align-middle" aria-hidden="true">🎄</span>
         </h2>
         <p class="text-cocoa-light text-sm mt-1">
           Cosas que aprecio en nuestro día a día y que hacen que tenerte cerca valga tanto la pena:
@@ -464,12 +1814,18 @@
     <!-- FOTOS DE KARLA & GALERÍA PURIN             -->
     <!-- ========================================== -->
     <section id="galeria" class="bg-white rounded-3xl p-6 sm:p-8 border-2 border-cocoa shadow-sm space-y-6">
+      <div class="xmas-deco xmas-baubles" aria-hidden="true">
+        <span class="xmas-bauble xmas-bauble-red"></span>
+        <span class="xmas-bauble xmas-bauble-gold"></span>
+        <span class="xmas-bauble xmas-bauble-green"></span>
+      </div>
       
       <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-custard-200 pb-4">
         <div>
           <div class="inline-flex items-center gap-1.5 bg-custard-200 text-cocoa px-3 py-1 rounded-full text-xs font-bold border border-custard-400 mb-2">
             <span>📸</span>
             <span>Álbum de Recuerdos</span>
+            <span class="xmas-only-inline" aria-hidden="true">🎄</span>
           </div>
           <h2 class="font-title font-bold text-cocoa text-2xl sm:text-3xl flex items-center gap-2">
             Fotos de Karla &amp; Galería Purin 🍮✨
@@ -479,7 +1835,7 @@
           </p>
         </div>
         <span class="text-xs font-semibold text-cocoa-light bg-custard-50 px-3 py-1.5 rounded-full border border-custard-200 self-start sm:self-auto">
-          Mis fotos favoritas 💛
+          Mis fotos favoritas 💛 <span class="xmas-only-inline" aria-hidden="true">❄️</span>
         </span>
       </div>
 
@@ -541,8 +1897,8 @@
           </div>
         </div>
 
-        <!-- Foto 5: Purin Contento -->
-        <div class="card-hover bg-custard-50 p-4 rounded-2xl border border-custard-300 text-center flex flex-col justify-between shadow-xs">
+        <!-- Foto 5: Purin Contento (conserva la paleta original de Purin) -->
+        <div class="purin-keep card-hover bg-custard-50 p-4 rounded-2xl border border-custard-300 text-center flex flex-col justify-between shadow-xs">
           <div class="w-full h-80 bg-white rounded-xl border border-custard-200 flex items-center justify-center p-4 overflow-hidden mb-3 shadow-inner">
             <img src="images/vecteezy_cute-pompompurin-sanrio_54755124.jpg" alt="Pompompurin Feliz" class="max-h-full max-w-full object-contain filter drop-shadow-sm" />
           </div>
@@ -555,8 +1911,8 @@
           </div>
         </div>
 
-        <!-- Foto 6: Purin Celebrando -->
-        <div class="card-hover bg-custard-50 p-4 rounded-2xl border border-custard-300 text-center flex flex-col justify-between shadow-xs">
+        <!-- Foto 6: Purin Celebrando (conserva la paleta original de Purin) -->
+        <div class="purin-keep card-hover bg-custard-50 p-4 rounded-2xl border border-custard-300 text-center flex flex-col justify-between shadow-xs">
           <div class="w-full h-80 bg-white rounded-xl border border-custard-200 flex items-center justify-center p-4 overflow-hidden mb-3 shadow-inner">
             <img src="images/vecteezy_sanrio-pompompurin-one_54755141.jpg" alt="Pompompurin Manos Arriba" class="max-h-full max-w-full object-contain filter drop-shadow-sm" />
           </div>
@@ -574,46 +1930,187 @@
     </section>
 
     <!-- ========================================== -->
-    <!-- ROME'S LETTER TO KARLA (SINCERE & CLEAN)   -->
+    <!-- CARTITAS PARA KARLA (CERRADAS, SE ABREN)   -->
     <!-- ========================================== -->
-    <section id="mensaje" class="bg-gradient-to-br from-[#fff7e6] via-white to-[#fff0cb] rounded-3xl p-6 sm:p-10 border-2 border-cocoa shadow-md relative">
-      
-      <div class="max-w-2xl mx-auto space-y-5">
-        
-        <div class="flex items-center justify-between border-b border-custard-300 pb-3">
-          <span class="font-title font-bold text-cocoa text-xs sm:text-sm tracking-wider uppercase">
-            Carta de Rome para Karla
-          </span>
-          <span class="text-xs text-cocoa-light font-medium">De verdad y con cariño</span>
+    <section id="cartas-navidad" class="xmas-only bg-gradient-to-br from-[#fff5f5] via-[#fffdf5] to-[#f0fdf4] rounded-3xl p-6 sm:p-8 border-2 border-holly-red/70 shadow-[0_10px_25px_rgba(185,28,28,0.10)] relative overflow-hidden">
+      <div class="xmas-deco xmas-baubles" aria-hidden="true">
+        <span class="xmas-bauble xmas-bauble-red"></span>
+        <span class="xmas-bauble xmas-bauble-gold"></span>
+        <span class="xmas-bauble xmas-bauble-green"></span>
+      </div>
+
+      <div class="text-center max-w-2xl mx-auto mb-6 space-y-2">
+        <div class="inline-flex items-center gap-1.5 bg-holly-mint text-holly-pine px-3 py-1 rounded-full text-xs font-bold border border-holly-pine/30">
+          <span>💌</span>
+          <span>Cartitas para Karla</span>
+        </div>
+        <h2 class="font-title font-bold text-cocoa text-2xl sm:text-3xl leading-snug">
+          Tres cartitas para ti, Karla ✨
+        </h2>
+        <p class="text-sm text-cocoa-light leading-relaxed">
+          Yo no soy mucho de Navidad, pero sé que para ti es distinto, así que aquí tienes tus cartitas: una de siempre y dos navideñas. Cada una está cerradita: tócala para abrirla y leerla con calma.
+        </p>
+      </div>
+
+      <div class="flex flex-wrap justify-center gap-5 sm:gap-6 items-start">
+
+        <!-- CARTA 1 DE 3: carta original de Rome para Karla -->
+        <div class="xmas-letter-wrap w-full md:w-[calc(50%-0.75rem)]" data-xmas-letter="1">
+          <button type="button" class="xmas-envelope" onclick="openXmasLetter(this)" aria-expanded="false" aria-label="Abrir carta 1 de Rome para Karla">
+            <span class="xmas-envelope-flap" aria-hidden="true"></span>
+            <span class="xmas-envelope-seal" aria-hidden="true">R♥K</span>
+            <span class="relative z-10 flex flex-col items-center gap-1.5">
+              <span class="text-[10px] font-bold uppercase tracking-wider bg-white/90 text-holly-red px-2.5 py-0.5 rounded-full border border-holly-red/30 shadow-xs">💌 Carta 1 de 3</span>
+              <span class="font-title font-bold text-cocoa text-lg leading-tight">Para Karla</span>
+              <span class="text-[11px] font-semibold text-cocoa-light">Toca para abrirla 💌</span>
+            </span>
+          </button>
+
+          <article class="xmas-letter-paper bg-gradient-to-br from-[#fff7e6] via-white to-[#fff0cb] rounded-3xl p-5 sm:p-7 border-2 border-cocoa shadow-md">
+            <div class="flex items-center justify-between gap-2 border-b border-custard-300 pb-3 mb-4">
+              <span class="font-title font-bold text-cocoa text-[11px] sm:text-xs tracking-wider uppercase">
+                Carta de Rome para Karla
+              </span>
+              <span class="text-[11px] sm:text-xs text-cocoa-light font-medium shrink-0">De verdad y con cariño</span>
+            </div>
+
+            <div class="space-y-3.5 text-cocoa-dark font-body text-sm sm:text-[15px] leading-relaxed">
+              <p class="font-bold text-cocoa text-lg sm:text-xl">
+                Hola Karla,
+              </p>
+              <p>
+                Quería hacerte este detalle sencillo pero con dedicación. A veces con el día a día, las responsabilidades o la rutina no me detengo a decir las cosas como son: <strong>te quiero muchísimo</strong> y me hace muy feliz tenerte en mi vida.
+              </p>
+              <p>
+                Me gusta ver cómo te esfuerzas por lo que quieres, me gusta escucharte cuando me cuentas tus cosas y me encanta cuando nos reímos juntos. No necesito adornar las cosas con palabras rebuscadas: estar contigo es de lo mejor que me pasa.
+              </p>
+              <p>
+                Espero que esta página te guste, que te saque una sonrisa y que cuando tengas un día cansado recuerdes que aquí estoy para ti, siempre apoyándote, tu sabes que puedes contarconmigopatodo te amo.
+              </p>
+            </div>
+
+            <div class="pt-4 mt-4 border-t border-custard-300 flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <p class="font-title font-bold text-cocoa text-base">Rome</p>
+                <p class="text-xs text-cocoa-light">Para ti, siempre.</p>
+              </div>
+              <div class="flex flex-wrap items-center gap-2">
+                <button onclick="triggerConfettiLove()" class="btn-squish bg-custard-300 hover:bg-custard-400 text-cocoa font-title font-bold text-xs px-4 py-2 rounded-full border border-cocoa flex items-center gap-1.5">
+                  <span>🍮</span>
+                  <span>Un abrazo virtual</span>
+                </button>
+                <button onclick="closeXmasLetter(this)" class="px-3 py-2 rounded-full text-[11px] font-bold text-cocoa-light hover:text-cocoa hover:bg-custard-100 border border-custard-300 transition-colors">
+                  ↩ Cerrar cartita
+                </button>
+              </div>
+            </div>
+          </article>
         </div>
 
-        <div class="space-y-4 text-cocoa-dark font-body text-base sm:text-lg leading-relaxed">
-          <p class="font-bold text-cocoa text-xl">
-            Hola Karla,
-          </p>
+        <!-- CARTA 2 DE 3: carta de Navidad (Hola amor) -->
+        <div class="xmas-letter-wrap w-full md:w-[calc(50%-0.75rem)]" data-xmas-letter="2">
+          <button type="button" class="xmas-envelope" onclick="openXmasLetter(this)" aria-expanded="false" aria-label="Abrir carta de Navidad 2 para Karla">
+            <span class="xmas-envelope-flap" aria-hidden="true"></span>
+            <span class="xmas-envelope-seal" aria-hidden="true">R♥K</span>
+            <span class="relative z-10 flex flex-col items-center gap-1.5">
+              <span class="text-[10px] font-bold uppercase tracking-wider bg-white/90 text-holly-red px-2.5 py-0.5 rounded-full border border-holly-red/30 shadow-xs">🎄 Carta 2 de 3</span>
+              <span class="font-title font-bold text-cocoa text-lg leading-tight">Para Karla</span>
+              <span class="text-[11px] font-semibold text-cocoa-light">Toca para abrirla 💌</span>
+            </span>
+          </button>
 
-          <p>
-            Quería hacerte este detalle sencillo pero con dedicación. A veces con el día a día, las responsabilidades o la rutina no me detengo a decir las cosas como son: <strong>te quiero muchísimo</strong> y me hace muy feliz tenerte en mi vida.
-          </p>
-
-          <p>
-            Me gusta ver cómo te esfuerzas por lo que quieres, me gusta escucharte cuando me cuentas tus cosas y me encanta cuando nos reímos juntos. No necesito adornar las cosas con palabras rebuscadas: estar contigo es de lo mejor que me pasa.
-          </p>
-
-          <p>
-            Espero que esta página te guste, que te saque una sonrisa y que cuando tengas un día cansado recuerdes que aquí estoy para ti, siempre apoyándote, tu sabes que puedes contarconmigopatodo te amo.
-          </p>
-
-          <div class="pt-4 border-t border-custard-300 flex items-center justify-between">
-            <div>
-              <p class="font-title font-bold text-cocoa text-base">Rome</p>
-              <p class="text-xs text-cocoa-light">Para ti, siempre.</p>
+          <article class="xmas-letter-paper bg-gradient-to-br from-[#fff7e6] via-white to-[#fff0cb] rounded-3xl p-5 sm:p-7 border-2 border-cocoa shadow-md">
+            <div class="flex items-center justify-between gap-2 border-b border-custard-300 pb-3 mb-4">
+              <span class="font-title font-bold text-holly-red text-[11px] sm:text-xs tracking-wider uppercase">
+                🎄 Carta de Navidad para Karla
+              </span>
+              <span class="text-[11px] sm:text-xs text-cocoa-light font-medium shrink-0">De verdad y con cariño</span>
             </div>
-            <button onclick="triggerConfettiLove()" class="btn-squish bg-custard-300 hover:bg-custard-400 text-cocoa font-title font-bold text-xs px-4 py-2 rounded-full border border-cocoa flex items-center gap-1.5">
-              <span>🍮</span>
-              <span>Un abrazo virtual</span>
-            </button>
-          </div>
+
+            <div class="space-y-3.5 text-cocoa-dark font-body text-sm sm:text-[15px] leading-relaxed">
+              <p class="font-bold text-cocoa text-lg sm:text-xl">
+                Hola amor,
+              </p>
+              <p>
+                Yo no soy mucho de Navidad, tú sabes. Pero tengo que aceptar que estas fechas se sienten distintas para mí. No es por las luces ni por los regalos: es por ti. Últimamente no nos hemos visto casi y de verdad quiero verte más, porque te amo y te extraño muchísimo. Me encanta verte ilusionada, escucharte contar las cosas que te gustan y esa forma tan tuya de vivir la Navidad que me termina contagiando.
+              </p>
+              <p>
+                Quería dejarte esta cartita sencilla, sin adornarla con palabras rebuscadas, para decirte que me encanta que la Navidad te haga tan feliz. Y que aunque yo no sea el más navideño, sí soy muy tuyo, y me gusta compartir estos días contigo.
+              </p>
+              <p>
+                Gracias por estar en mi vida, por cada risa y por los momentos tranquilos. <strong>Te quiero muchísimo.</strong> Y cuando tengas un día cansado, recuerda que aquí estoy para ti, siempre apoyándote, y que puedes contar conmigo para todo. Te amo.
+              </p>
+            </div>
+
+            <div class="pt-4 mt-4 border-t border-custard-300 flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <p class="font-title font-bold text-cocoa text-base">Rome</p>
+                <p class="text-xs text-cocoa-light">Para ti, siempre.</p>
+              </div>
+              <div class="flex flex-wrap items-center gap-2">
+                <button onclick="triggerConfettiLove()" class="btn-squish bg-custard-300 hover:bg-custard-400 text-cocoa font-title font-bold text-xs px-4 py-2 rounded-full border border-cocoa flex items-center gap-1.5">
+                  <span>🍮</span>
+                  <span>Un abrazo virtual</span>
+                </button>
+                <button onclick="closeXmasLetter(this)" class="px-3 py-2 rounded-full text-[11px] font-bold text-cocoa-light hover:text-cocoa hover:bg-custard-100 border border-custard-300 transition-colors">
+                  ↩ Cerrar cartita
+                </button>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <!-- CARTA 3 DE 3: segunda carta de Navidad -->
+        <div class="xmas-letter-wrap w-full md:w-[calc(50%-0.75rem)]" data-xmas-letter="3">
+          <button type="button" class="xmas-envelope" onclick="openXmasLetter(this)" aria-expanded="false" aria-label="Abrir carta de Navidad 3 para Karla">
+            <span class="xmas-envelope-flap" aria-hidden="true"></span>
+            <span class="xmas-envelope-seal" aria-hidden="true">R♥K</span>
+            <span class="relative z-10 flex flex-col items-center gap-1.5">
+              <span class="text-[10px] font-bold uppercase tracking-wider bg-white/90 text-holly-red px-2.5 py-0.5 rounded-full border border-holly-red/30 shadow-xs">🎄 Carta 3 de 3</span>
+              <span class="font-title font-bold text-cocoa text-lg leading-tight">Para Karla</span>
+              <span class="text-[11px] font-semibold text-cocoa-light">Toca para abrirla 💌</span>
+            </span>
+          </button>
+
+          <article class="xmas-letter-paper bg-gradient-to-br from-[#fff7e6] via-white to-[#fff0cb] rounded-3xl p-5 sm:p-7 border-2 border-cocoa shadow-md">
+            <div class="flex items-center justify-between gap-2 border-b border-custard-300 pb-3 mb-4">
+              <span class="font-title font-bold text-holly-red text-[11px] sm:text-xs tracking-wider uppercase">
+                🎄 Carta de Navidad para Karla
+              </span>
+              <span class="text-[11px] sm:text-xs text-cocoa-light font-medium shrink-0">De verdad y con cariño</span>
+            </div>
+
+            <div class="space-y-3.5 text-cocoa-dark font-body text-sm sm:text-[15px] leading-relaxed">
+              <p class="font-bold text-cocoa text-lg sm:text-xl">
+                Hola Karla,
+              </p>
+              <p>
+                No sé si esta sea mi carta más navideña, pero sí sé que es de las más sinceras que te he escrito. Quería desearte una Navidad tranquila, de esas en las que puedas estar feliz, sin preocupaciones y rodeada de las personas que te quieren.
+              </p>
+              <p>
+                Me gusta verte esforzarte por lo que quieres, escucharte cuando me cuentas tus cosas y reírme contigo hasta de lo más simple. Este año me hizo muy feliz tenerte cerca, y espero que el que viene sigamos sumando momentos, salidas, fotos y recuerdos juntos.
+              </p>
+              <p>
+                Si en algún momento de estos días te sientes cansada o las cosas no salen como esperas, respira y recuerda que no estás sola: aquí estoy para ti, siempre. Tú sabes que puedes contar conmigo para todo. <strong>Te quiero muchísimo, Karla. Feliz Navidad.</strong>
+              </p>
+            </div>
+
+            <div class="pt-4 mt-4 border-t border-custard-300 flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <p class="font-title font-bold text-cocoa text-base">Rome</p>
+                <p class="text-xs text-cocoa-light">Para ti, siempre.</p>
+              </div>
+              <div class="flex flex-wrap items-center gap-2">
+                <button onclick="triggerConfettiLove()" class="btn-squish bg-custard-300 hover:bg-custard-400 text-cocoa font-title font-bold text-xs px-4 py-2 rounded-full border border-cocoa flex items-center gap-1.5">
+                  <span>🍮</span>
+                  <span>Un abrazo virtual</span>
+                </button>
+                <button onclick="closeXmasLetter(this)" class="px-3 py-2 rounded-full text-[11px] font-bold text-cocoa-light hover:text-cocoa hover:bg-custard-100 border border-custard-300 transition-colors">
+                  ↩ Cerrar cartita
+                </button>
+              </div>
+            </div>
+          </article>
         </div>
 
       </div>
@@ -624,6 +2121,11 @@
     <!-- SECCIÓN PRIVADA DE NOTAS (CON CONTRASEÑA) -->
     <!-- ========================================== -->
     <section id="notas" class="bg-white rounded-3xl p-6 sm:p-8 border-2 border-cocoa shadow-sm space-y-6">
+      <div class="xmas-deco xmas-baubles" aria-hidden="true">
+        <span class="xmas-bauble xmas-bauble-red"></span>
+        <span class="xmas-bauble xmas-bauble-gold"></span>
+        <span class="xmas-bauble xmas-bauble-green"></span>
+      </div>
       
       <!-- VISTA BLOQUEADA (PIDE CLAVE) -->
       <div id="notesLockedView" class="py-8 px-4 text-center max-w-md mx-auto space-y-4">
@@ -633,10 +2135,10 @@
         
         <div>
           <h3 class="font-title font-bold text-cocoa text-xl sm:text-2xl">
-            Buzón Privado de Notas
+            Nuestras Notitas 💌 <span class="xmas-only-inline align-middle" aria-hidden="true">🎄</span>
           </h3>
           <p class="text-xs text-cocoa-light mt-1">
-            Sección protegida con clave para Karla &amp; Rome
+            Un rinconcito privado para Karla &amp; Rome
           </p>
         </div>
 
@@ -658,45 +2160,30 @@
 
           <button onclick="unlockNotes()" class="btn-squish w-full bg-custard-300 hover:bg-custard-400 text-cocoa font-title font-bold text-sm py-3 rounded-xl border border-cocoa flex items-center justify-center gap-2">
             <span>🔑</span>
-            <span>Desbloquear Buzón</span>
+            <span>Abrir notitas</span>
           </button>
         </div>
       </div>
 
       <!-- VISTA DESBLOQUEADA -->
-      <div id="notesUnlockedView" class="hidden space-y-6">
+      <div id="notesUnlockedView" class="hidden space-y-5">
         
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-custard-200 pb-4">
-          <div>
-            <div class="inline-flex items-center gap-1.5 bg-custard-200 text-cocoa px-3 py-1 rounded-full text-xs font-bold border border-custard-400 mb-2">
-              <span>💌</span>
-              <span>Buzón Abierto</span>
-            </div>
-            <h3 class="font-title font-bold text-cocoa text-xl sm:text-2xl">
-              Nuestras Notas &amp; Recordatorios
-            </h3>
-            <p class="text-xs sm:text-sm text-cocoa-light mt-0.5">
-              Puedes agregar nuevas notas, editarlas o borrarlas. Se guardan en tu navegador y en el código.
-            </p>
-          </div>
-
-          <div class="flex items-center gap-2 self-start sm:self-auto">
-            <button onclick="copyNotesCodeForGitHub()" title="Copiar notas para pegarlas en el código de GitHub" class="btn-squish bg-custard-100 hover:bg-custard-200 text-cocoa text-xs font-bold px-3 py-2 rounded-xl border border-cocoa flex items-center gap-1.5 shadow-xs">
-              <span class="material-symbols-outlined text-sm">content_copy</span>
-              <span>Copiar para GitHub</span>
-            </button>
-            <button onclick="lockNotes()" title="Bloquear el buzón" class="btn-squish bg-white hover:bg-custard-50 text-cocoa text-xs font-bold px-3 py-2 rounded-xl border border-cocoa flex items-center gap-1 shadow-xs">
-              <span>🔒</span>
-              <span>Bloquear</span>
-            </button>
-          </div>
+        <div class="text-center border-b border-custard-200 pb-4">
+          <h3 class="font-title font-bold text-cocoa text-xl sm:text-2xl flex items-center justify-center gap-2">
+            <span>💌</span>
+            <span>Nuestras Notitas</span>
+            <span class="xmas-only-inline" aria-hidden="true">🎄</span>
+          </h3>
+          <p class="text-xs sm:text-sm text-cocoa-light mt-1">
+            Un rinconcito para dejarnos mensajitos bonitos.
+          </p>
         </div>
 
         <!-- Formulario para agregar nueva nota -->
         <div class="bg-custard-50 p-4 sm:p-5 rounded-2xl border border-custard-300 space-y-3">
           <div class="flex flex-wrap items-center justify-between gap-2 text-xs font-bold text-cocoa">
-            <span>Escribir una nueva nota:</span>
-            <div class="flex items-center gap-2">
+            <span>Escribe una notita:</span>
+            <div class="flex flex-wrap items-center gap-2">
               <span>De parte de:</span>
               <select id="newNoteAuthor" class="px-2.5 py-1 rounded-lg border border-custard-400 bg-white text-xs font-bold text-cocoa focus:outline-none">
                 <option value="Rome">Rome</option>
@@ -705,6 +2192,10 @@
               </select>
               <select id="newNoteIcon" class="px-2 py-1 rounded-lg border border-custard-400 bg-white text-xs focus:outline-none">
                 <option value="🍮">🍮 Purin</option>
+                <option value="🎄">🎄 Navidad</option>
+                <option value="🎁">🎁 Regalo</option>
+                <option value="❄️">❄️ Nieve</option>
+                <option value="⭐">⭐ Estrella</option>
                 <option value="💛">💛 Cariño</option>
                 <option value="🌸">🌸 Flor</option>
                 <option value="✨">✨ Magia</option>
@@ -714,27 +2205,105 @@
             </div>
           </div>
 
-          <textarea id="newNoteText" rows="2" placeholder="Escribe tu mensaje o recordatorio aquí..." class="w-full px-4 py-2.5 rounded-xl border border-custard-400 focus:outline-none focus:ring-2 focus:ring-cocoa font-body text-sm bg-white text-cocoa resize-none"></textarea>
+          <textarea id="newNoteText" rows="2" placeholder="Escribe tu notita aquí..." class="w-full px-4 py-2.5 rounded-xl border border-custard-400 focus:outline-none focus:ring-2 focus:ring-cocoa font-body text-sm bg-white text-cocoa resize-none"></textarea>
 
-          <div class="flex justify-end">
+          <div class="flex items-center justify-end gap-2">
             <button onclick="saveNewNote()" class="btn-squish bg-custard-300 hover:bg-custard-400 text-cocoa font-title font-bold text-xs sm:text-sm px-6 py-2.5 rounded-xl border border-cocoa flex items-center gap-1.5 shadow-xs">
-              <span>💾</span>
-              <span>Guardar nota</span>
+              <span>💌</span>
+              <span>Enviar notita</span>
             </button>
           </div>
         </div>
 
-        <!-- Lista de Notas dinámicas -->
-        <div id="notesGrid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4 pt-1">
-          <!-- Las notas se renderizan dinámicamente con JavaScript -->
+        <!-- Filtros rápidos de conversación -->
+        <div class="flex flex-wrap items-center gap-2 text-xs font-bold">
+          <button onclick="setNotesFilter('all')" data-filter="all" class="note-filter-btn px-3 py-1.5 rounded-full border border-cocoa bg-custard-300 text-cocoa transition-colors">
+            Todos
+          </button>
+          <button onclick="setNotesFilter('Rome')" data-filter="Rome" class="note-filter-btn px-3 py-1.5 rounded-full border border-custard-400 bg-white text-cocoa-light hover:bg-custard-50 transition-colors">
+            De Rome
+          </button>
+          <button onclick="setNotesFilter('Karla')" data-filter="Karla" class="note-filter-btn px-3 py-1.5 rounded-full border border-custard-400 bg-white text-cocoa-light hover:bg-custard-50 transition-colors">
+            De Karla
+          </button>
+          <button onclick="setNotesFilter('replied')" data-filter="replied" class="note-filter-btn px-3 py-1.5 rounded-full border border-custard-400 bg-white text-cocoa-light hover:bg-custard-50 transition-colors">
+            💬 Con respuestas
+          </button>
+        </div>
+
+        <!-- Lista de Notas interconectadas dinámicas -->
+        <div id="notesGrid" class="grid grid-cols-1 md:grid-cols-2 gap-4 pt-1">
+          <!-- Las notas y sus hilos de respuestas se renderizan con JavaScript -->
         </div>
 
       </div>
 
     </section>
 
+    <!-- MODAL: CARTA / REGALO DE NAVIDAD -->
+    <div id="xmasGiftModal" class="fixed inset-0 bg-cocoa-dark/70 backdrop-blur-xs z-[60] hidden flex items-center justify-center p-4" onclick="if(event.target===this) closeChristmasGiftModal()">
+      <div class="bg-gradient-to-br from-[#fff9f5] via-white to-[#fff5df] rounded-3xl p-6 sm:p-8 border-2 border-holly-red max-w-lg w-full max-h-[92vh] overflow-y-auto shadow-2xl space-y-5 relative">
+        <!-- Ribbon corner accent -->
+        <div class="flex items-center justify-between border-b border-holly-red/25 pb-3">
+          <div class="flex items-center gap-2">
+            <span class="text-2xl">🎄</span>
+            <div>
+              <h4 class="font-title font-bold text-holly-red text-lg leading-tight">Feliz Navidad, Karla</h4>
+              <p class="text-[11px] font-semibold text-holly-pine">De parte de Rome, con todo mi cariño</p>
+            </div>
+          </div>
+          <button onclick="closeChristmasGiftModal()" class="text-cocoa-light hover:text-cocoa text-xl font-bold px-2">✕</button>
+        </div>
+
+        <div class="space-y-3 text-sm sm:text-base text-cocoa-dark leading-relaxed font-body">
+          <p class="font-bold text-cocoa">Mi niña bonita,</p>
+          <p>
+            Quería actualizar tu rincón de Pompompurin por Navidad porque cerrar el año contigo es de las cosas más bonitas que me pasaron. Gracias por cada risa, por los momentos tranquilos, por tu cariño y por ser tan tú.
+          </p>
+          <p>
+            Mi deseo para esta Navidad es muy simple: que estés feliz, tranquila, rodeada de cosas lindas y que sigamos sumando salidas, fotos, canciones y recuerdos juntos.
+          </p>
+          <p class="font-semibold text-holly-red">
+            Te quiero muchísimo, siempre estoy aquí para ti. ¡Feliz Navidad! 🎁🍮💛
+          </p>
+        </div>
+
+        <!-- Cuponcito canjeable -->
+        <div class="relative bg-white rounded-2xl border-2 border-dashed border-holly-red/60 shadow-xs overflow-hidden">
+          <div class="flex items-center justify-between bg-holly-soft px-4 py-2 border-b border-dashed border-holly-red/40">
+            <span class="font-title font-bold text-holly-red text-xs uppercase tracking-wider">🎟️ Cuponcito especial</span>
+            <span class="text-[10px] font-bold text-holly-pine bg-holly-mint px-2 py-0.5 rounded-full border border-holly-pine/30">Sin fecha de vencimiento</span>
+          </div>
+          <div class="px-4 py-3.5 space-y-1.5">
+            <p class="font-title font-bold text-cocoa text-sm sm:text-base leading-snug">
+              Un día en Taganga contigo 🌊
+            </p>
+            <p class="text-xs sm:text-sm text-cocoa-light leading-relaxed">
+              Incluye ir a <strong class="text-cocoa">Taganga</strong> a comernos un rico <strong class="text-cocoa">arrocito de coco con pescado</strong> 🍚🐟🥥 y un <strong class="text-cocoa">parchecito en Playa Grande</strong> 🏖️☀️.
+            </p>
+          </div>
+          <div class="flex items-center justify-between px-4 py-2 border-t border-dashed border-custard-300 bg-custard-50 text-[10px] sm:text-[11px] font-semibold text-cocoa-light">
+            <span>Válido para: Karla 💛</span>
+            <span>Canjeable con: Rome 🍮</span>
+          </div>
+        </div>
+
+        <div class="pt-3 border-t border-custard-300 flex flex-wrap items-center justify-between gap-2">
+          <span class="font-title font-bold text-cocoa text-sm">— Rome ✨</span>
+          <div class="flex items-center gap-2">
+            <a href="#notas" onclick="closeChristmasGiftModal()" class="btn-squish bg-holly-mint hover:bg-green-200 text-holly-pine font-title font-bold text-xs px-4 py-2 rounded-full border border-cocoa">
+              💌 Dejarme un mensaje
+            </a>
+            <button onclick="triggerChristmasConfetti()" class="btn-squish bg-holly-red hover:bg-red-800 text-white font-title font-bold text-xs px-4 py-2 rounded-full border border-cocoa">
+              🎉 Celebrar
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
     <!-- MODAL PARA EDITAR NOTA -->
-    <div id="editNoteModal" class="fixed inset-0 bg-cocoa-dark/70 backdrop-blur-xs z-50 hidden flex items-center justify-center p-4">
+    <div id="editNoteModal" class="fixed inset-0 bg-cocoa-dark/70 backdrop-blur-xs z-[60] hidden flex items-center justify-center p-4">
       <div class="bg-white rounded-3xl p-6 border-2 border-cocoa max-w-md w-full shadow-2xl space-y-4">
         <div class="flex items-center justify-between border-b border-custard-200 pb-2">
           <h4 class="font-title font-bold text-cocoa text-lg flex items-center gap-2">
@@ -755,6 +2324,10 @@
           </select>
           <select id="editNoteIcon" class="px-2 py-1 rounded-lg border border-custard-400 bg-white text-xs">
             <option value="🍮">🍮 Purin</option>
+            <option value="🎄">🎄 Navidad</option>
+            <option value="🎁">🎁 Regalo</option>
+            <option value="❄️">❄️ Nieve</option>
+            <option value="⭐">⭐ Estrella</option>
             <option value="💛">💛 Cariño</option>
             <option value="🌸">🌸 Flor</option>
             <option value="✨">✨ Magia</option>
@@ -783,18 +2356,23 @@
   <!-- ========================================== -->
   <footer class="mt-8 bg-white/80 border-t border-custard-300 py-6 px-4 text-center text-xs text-cocoa-light">
     <p class="font-semibold text-cocoa">
-      Karla &amp; Rome • Pompompurin Showcase
+      Karla &amp; Rome • Pompompurin Showcase <span class="xmas-only-inline">🎄</span>
     </p>
     <p class="mt-1">
       Hecho con cariño para Karla de parte de Rome.
+    </p>
+    <p class="xmas-only-flex justify-center items-center gap-1.5 mt-2 font-title font-bold text-holly-red text-xs sm:text-sm">
+      <span>🎄</span>
+      <span>Feliz Navidad, Karla</span>
+      <span>❄️</span>
     </p>
   </footer>
 
   <!-- ========================================== -->
   <!-- TOAST FEEDBACK                             -->
   <!-- ========================================== -->
-  <div id="cleanToast" class="fixed bottom-6 right-6 bg-white px-4 py-3 rounded-2xl border-2 border-cocoa shadow-lg z-50 transform translate-y-24 opacity-0 transition-all duration-300 flex items-center gap-2.5 pointer-events-none text-xs font-semibold text-cocoa">
-    <span class="text-base" id="cleanToastIcon">🍮</span>
+  <div id="cleanToast" class="fixed bottom-6 right-6 bg-white px-4 py-3 rounded-2xl border-2 border-cocoa shadow-lg z-[70] transform translate-y-24 opacity-0 transition-all duration-300 flex items-center gap-2.5 pointer-events-none text-xs font-semibold text-cocoa max-w-xs sm:max-w-sm">
+    <span class="text-base shrink-0" id="cleanToastIcon">🍮</span>
     <span id="cleanToastMsg">¡Listo!</span>
   </div>
 
@@ -802,6 +2380,15 @@
   <!-- JAVASCRIPT LOGIC                           -->
   <!-- ========================================== -->
   <script>
+    // ========================================================
+    // 🔗 CONEXIÓN EN VIVO DE MENSAJES (OPCIONAL, GRATIS)
+    // Para que tú y Karla vean los mensajes nuevos al instante en
+    // GitHub Pages, pega aquí tu URL de Firebase Realtime Database
+    // (ejemplo: "https://karla-rome-default-rtdb.firebaseio.com").
+    // Guía paso a paso en: GUIA_NAVIDAD_Y_MENSAJES.md
+    // ========================================================
+    const CLOUD_DB_URL = "https://karla-rome-default-rtdb.firebaseio.com";
+
     // ========================================================
     // 📝 NOTAS GUARDADAS EN EL CÓDIGO (Rome & Karla)
     // Aquí puedes escribir o agregar notas directamente en el código
@@ -813,52 +2400,398 @@
         autor: "Rome",
         fecha: "05/11/2026",
         texto: "Recuerda que Rome te quiere mucho y que vas a tener una excelente semana.",
-        icono: "🍮"
+        icono: "🍮",
+        reacciones: { "❤️": 1, "🍮": 1 },
+        respuestas: []
       },
       {
         id: "nota-2",
         autor: "Rome & Karla",
         fecha: "08/11/2026",
         texto: "gracias por estar conmigo, siempre me esforzare para estar junto a ti",
-        icono: "🎵"
+        icono: "🎵",
+        reacciones: { "❤️": 1, "✨": 1 },
+        respuestas: []
       }
     ];
 
-    // 1. Purin Interactive Phrases
-    const phrases = [
+    const LOCAL_NOTES_KEY = 'karla_rome_secret_notes';
+    const CLOUD_URL_OVERRIDE_KEY = 'karla_rome_cloud_db_url';
+    const XMAS_MODE_KEY = 'karla_rome_christmas_mode';
+    const REACTION_EMOJIS = ['❤️', '🎄', '🍮', '✨'];
+
+    // ========================================================
+    // 0. MODO NAVIDAD (LUCES, NIEVE, GORRITO Y CUENTA REGRESIVA)
+    // ========================================================
+    let isChristmasMode = localStorage.getItem(XMAS_MODE_KEY) !== 'off';
+    let snowAnimFrame = null;
+    let snowFlakes = [];
+    let countdownInterval = null;
+
+    function applyChristmasMode() {
+      document.body.classList.toggle('christmas-mode', isChristmasMode);
+
+      const btn = document.getElementById('xmasToggleBtn');
+      const icon = document.getElementById('xmasToggleIcon');
+      const label = document.getElementById('xmasToggleLabel');
+      const classicBrand = document.getElementById('classicBrandEmoji');
+
+      if (btn && icon && label) {
+        if (isChristmasMode) {
+          btn.classList.remove('bg-custard-200', 'text-cocoa', 'hover:bg-custard-300');
+          btn.classList.add('bg-holly-soft', 'text-holly-red', 'hover:bg-red-200');
+          icon.textContent = '🎄';
+          label.textContent = 'Navidad';
+        } else {
+          btn.classList.remove('bg-holly-soft', 'text-holly-red', 'hover:bg-red-200');
+          btn.classList.add('bg-custard-200', 'text-cocoa', 'hover:bg-custard-300');
+          icon.textContent = '🍮';
+          label.textContent = 'Clásico';
+        }
+      }
+      if (classicBrand) {
+        classicBrand.classList.toggle('hidden', isChristmasMode);
+      }
+
+      if (isChristmasMode) {
+        buildFairyLights();
+        startSnow();
+        updateChristmasPhrasePreview();
+      } else {
+        stopSnow();
+      }
+    }
+
+    function toggleChristmasMode() {
+      isChristmasMode = !isChristmasMode;
+      localStorage.setItem(XMAS_MODE_KEY, isChristmasMode ? 'on' : 'off');
+      applyChristmasMode();
+      showToast(isChristmasMode ? '🎄' : '🍮', isChristmasMode ? '¡Modo Navidad activado!' : 'Modo clásico Pompompurin activado.');
+    }
+
+    function buildFairyLights() {
+      const row = document.getElementById('fairyBulbsRow');
+      if (!row) return;
+      const bulbClasses = ['bulb-red', 'bulb-gold', 'bulb-green', 'bulb-cream'];
+      const count = Math.max(10, Math.min(28, Math.floor(window.innerWidth / 52)));
+      row.innerHTML = '';
+      for (let i = 0; i < count; i++) {
+        const bulb = document.createElement('span');
+        bulb.className = 'fairy-bulb ' + bulbClasses[i % bulbClasses.length];
+        bulb.style.animationDelay = ((i % 4) * 0.55) + 's';
+        row.appendChild(bulb);
+      }
+    }
+
+    function startSnow() {
+      const canvas = document.getElementById('snowCanvas');
+      if (!canvas) return;
+      if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+      const ctx = canvas.getContext('2d');
+      function resize() {
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+      }
+      resize();
+      window.removeEventListener('resize', resizeSnowCanvas);
+      window.addEventListener('resize', resizeSnowCanvas);
+
+      if (snowFlakes.length === 0) {
+        const flakeCount = Math.min(55, Math.max(26, Math.floor(window.innerWidth / 24)));
+        for (let i = 0; i < flakeCount; i++) {
+          snowFlakes.push({
+            x: Math.random() * canvas.width,
+            y: Math.random() * canvas.height,
+            r: Math.random() * 2.8 + 1.4,
+            speedY: Math.random() * 0.75 + 0.35,
+            speedX: (Math.random() - 0.5) * 0.45,
+            opacity: Math.random() * 0.55 + 0.35,
+            wobble: Math.random() * Math.PI * 2
+          });
+        }
+      }
+
+      if (snowAnimFrame) cancelAnimationFrame(snowAnimFrame);
+
+      function draw() {
+        if (!isChristmasMode || document.hidden) {
+          snowAnimFrame = null;
+          return;
+        }
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        for (let i = 0; i < snowFlakes.length; i++) {
+          const f = snowFlakes[i];
+          f.wobble += 0.015;
+          f.y += f.speedY;
+          f.x += f.speedX + Math.sin(f.wobble) * 0.35;
+
+          if (f.y > canvas.height + 10) {
+            f.y = -10;
+            f.x = Math.random() * canvas.width;
+          }
+          if (f.x > canvas.width + 10) f.x = -10;
+          if (f.x < -10) f.x = canvas.width + 10;
+
+          ctx.beginPath();
+          ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(255, 250, 240, ${f.opacity})`;
+          ctx.fill();
+          ctx.strokeStyle = `rgba(185, 28, 28, ${f.opacity * 0.14})`;
+          ctx.lineWidth = 0.6;
+          ctx.stroke();
+        }
+        snowAnimFrame = requestAnimationFrame(draw);
+      }
+
+      draw();
+    }
+
+    function resizeSnowCanvas() {
+      const canvas = document.getElementById('snowCanvas');
+      if (!canvas) return;
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+      if (isChristmasMode) buildFairyLights();
+    }
+
+    function stopSnow() {
+      if (snowAnimFrame) {
+        cancelAnimationFrame(snowAnimFrame);
+        snowAnimFrame = null;
+      }
+      const canvas = document.getElementById('snowCanvas');
+      if (canvas) {
+        const ctx = canvas.getContext('2d');
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+      }
+    }
+
+    document.addEventListener('visibilitychange', () => {
+      if (!document.hidden && isChristmasMode && !snowAnimFrame) {
+        startSnow();
+      }
+      if (!document.hidden && isNotesUnlocked() && getActiveCloudUrl()) {
+        refreshCloudNotes(false);
+      }
+    });
+
+    // La cartita de Navidad solo se activa el 25 de diciembre a las 00:00 (hora local).
+    // Si algún día quieres mover la fecha, cambia aquí el año/mes/día/hora.
+    const CHRISTMAS_GIFT_UNLOCK_AT = new Date(2026, 11, 25, 0, 0, 0, 0);
+    let lastGiftUnlockedState = null;
+
+    function isChristmasGiftUnlocked(now = new Date()) {
+      return now.getTime() >= CHRISTMAS_GIFT_UNLOCK_AT.getTime();
+    }
+
+    function updateChristmasGiftLockState() {
+      const unlocked = isChristmasGiftUnlocked();
+      if (lastGiftUnlockedState === unlocked) return;
+      const justUnlocked = lastGiftUnlockedState === false && unlocked;
+      lastGiftUnlockedState = unlocked;
+
+      const btn = document.getElementById('xmasGiftBtn');
+      const icon = document.getElementById('xmasGiftIcon');
+      const tag = document.getElementById('xmasGiftTag');
+      const desc = document.getElementById('xmasGiftDesc');
+      const action = document.getElementById('xmasGiftAction');
+      const actionIcon = document.getElementById('xmasGiftActionIcon');
+      const actionLabel = document.getElementById('xmasGiftActionLabel');
+
+      if (btn) {
+        btn.classList.toggle('gift-wiggle', unlocked);
+        btn.classList.toggle('gift-locked', !unlocked);
+        btn.classList.toggle('opacity-80', !unlocked);
+      }
+      if (icon) icon.textContent = unlocked ? '🎁' : '🔒';
+      if (tag) tag.textContent = unlocked ? 'Sorpresa especial' : 'Aún cerrada';
+      if (desc) {
+        desc.textContent = unlocked
+          ? 'Toca aquí para abrir la carta navideña que te preparé con mucho cariño.'
+          : 'Esta cartita se abrirá el 25 de diciembre a las 00:00.';
+      }
+      if (action) {
+        action.className = unlocked
+          ? 'btn-squish inline-flex items-center gap-1.5 bg-holly-red hover:bg-red-800 text-white font-title font-bold text-xs px-5 py-2.5 rounded-full border border-cocoa'
+          : 'btn-squish inline-flex items-center gap-1.5 bg-custard-200 hover:bg-custard-300 text-cocoa font-title font-bold text-xs px-5 py-2.5 rounded-full border border-cocoa';
+      }
+      if (actionIcon) actionIcon.textContent = unlocked ? '🎄' : '🔒';
+      if (actionLabel) actionLabel.textContent = unlocked ? 'Abrir sorpresa' : 'Se abre el 25 a las 00:00';
+
+      if (justUnlocked) {
+        showToast('🎁', '¡La cartita de Navidad ya se puede abrir!');
+      }
+    }
+
+    // Countdown to Christmas (Dec 25)
+    function updateChristmasCountdown() {
+      const now = new Date();
+      const year = now.getFullYear();
+      const month = now.getMonth(); // 11 = December
+      const day = now.getDate();
+
+      updateChristmasGiftLockState();
+
+      const badge = document.getElementById('xmasCountdownBadge');
+      const headline = document.getElementById('xmasCountdownHeadline');
+      const sub = document.getElementById('xmasCountdownSub');
+      const timerGrid = document.getElementById('xmasTimerGrid');
+      const cdDays = document.getElementById('cdDays');
+      const cdHours = document.getElementById('cdHours');
+      const cdMinutes = document.getElementById('cdMinutes');
+      const cdSeconds = document.getElementById('cdSeconds');
+
+      if (!cdDays || !cdHours || !cdMinutes || !cdSeconds) return;
+
+      if (month === 11 && day === 25) {
+        if (badge) badge.textContent = '¡Hoy es 25 de diciembre!';
+        if (headline) headline.textContent = '¡Feliz Navidad, Karla! 🎄💛';
+        if (sub) sub.textContent = 'El mejor regalo de este año eres tú. Abre tu cartita navideña aquí al lado.';
+        if (timerGrid) timerGrid.classList.add('hidden');
+        return;
+      }
+
+      if (timerGrid) timerGrid.classList.remove('hidden');
+
+      let targetYear = year;
+      if (month === 11 && day > 25) {
+        targetYear = year + 1;
+        if (badge) badge.textContent = '¡Felices fiestas! • Próxima Navidad';
+        if (headline) headline.textContent = 'Cuenta regresiva para la próxima Navidad ✨';
+      } else {
+        if (badge) badge.textContent = `Rumbo al 25 de diciembre de ${year}`;
+        if (headline) headline.textContent = 'Nuestra cuenta regresiva de Navidad ✨';
+      }
+
+      const target = new Date(targetYear, 11, 25, 0, 0, 0, 0);
+      const diff = Math.max(0, target.getTime() - now.getTime());
+
+      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+      const mins = Math.floor((diff / (1000 * 60)) % 60);
+      const secs = Math.floor((diff / 1000) % 60);
+
+      cdDays.textContent = String(days).padStart(2, '0');
+      cdHours.textContent = String(hours).padStart(2, '0');
+      cdMinutes.textContent = String(mins).padStart(2, '0');
+      cdSeconds.textContent = String(secs).padStart(2, '0');
+    }
+
+    function openChristmasGiftModal() {
+      if (!isChristmasGiftUnlocked()) {
+        showToast('🔒', 'Esta cartita se abre el 25 de diciembre a las 00:00.');
+        return;
+      }
+      const modal = document.getElementById('xmasGiftModal');
+      if (modal) modal.classList.remove('hidden');
+      triggerChristmasConfetti();
+    }
+
+    function closeChristmasGiftModal() {
+      const modal = document.getElementById('xmasGiftModal');
+      if (modal) modal.classList.add('hidden');
+    }
+
+    function triggerChristmasConfetti() {
+      if (window.confetti) {
+        confetti({
+          particleCount: 55,
+          spread: 75,
+          origin: { y: 0.65 },
+          colors: ['#dc2626', '#16a34a', '#f59e0b', '#fde68a', '#fff9ec']
+        });
+      }
+      showToast('🎄', '¡Feliz Navidad, Karla! Te quiero mucho.');
+    }
+
+    // Cartitas de Navidad plegables: cada sobre se abre y la carta se despliega
+    function openXmasLetter(btn) {
+      const wrap = btn.closest('.xmas-letter-wrap');
+      if (!wrap) return;
+      wrap.classList.add('is-open');
+      btn.setAttribute('aria-expanded', 'true');
+      const paper = wrap.querySelector('.xmas-letter-paper');
+      if (paper && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        setTimeout(() => {
+          paper.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }, 180);
+      }
+    }
+
+    function closeXmasLetter(btn) {
+      const wrap = btn.closest('.xmas-letter-wrap');
+      if (!wrap) return;
+      wrap.classList.remove('is-open');
+      const envelope = wrap.querySelector('.xmas-envelope');
+      if (envelope) {
+        envelope.setAttribute('aria-expanded', 'false');
+        envelope.focus({ preventScroll: true });
+      }
+    }
+
+    // 1. Purin Interactive Phrases (classic + Christmas)
+    const classicPhrases = [
       "¡Purin dice: Rome te quiere mucho, Karla! 🍮",
       "Recordatorio: Eres muy inteligente y capaz ✨",
       "¡Que tengas un día tranquilo y con cero estrés!",
       "Hoy se vale comer algo rico sin culpa 🍰",
       "Un abrazo fuerte de parte de Rome 🐾"
     ];
+    const christmasPhrases = [
+      "¡Feliz Navidad, Karla! Purin y Rome te mandan un abrazo 🎄",
+      "¡Ho ho ho! Eres el mejor regalo de Rome este año 🎁",
+      "Chocolate caliente + flan + tú = Navidad perfecta ☕🍮",
+      "Que esta Navidad esté llena de paz y sonrisas para ti ✨",
+      "¡Purin dice que ya revises el buzón de mensajes! 💌❄️"
+    ];
     let phraseIdx = 0;
     let smileCount = 14;
+
+    function getActivePhrases() {
+      return isChristmasMode ? [...christmasPhrases, ...classicPhrases] : classicPhrases;
+    }
+
+    function updateChristmasPhrasePreview() {
+      const el = document.getElementById('purinPhrase');
+      if (el && phraseIdx === 0 && isChristmasMode) {
+        el.textContent = `"${christmasPhrases[0]}"`;
+      }
+    }
 
     function interactPurin(e) {
       smileCount++;
       document.getElementById('smileCount').textContent = smileCount;
 
-      phraseIdx = (phraseIdx + 1) % phrases.length;
-      document.getElementById('purinPhrase').textContent = `"${phrases[phraseIdx]}"`;
+      const active = getActivePhrases();
+      phraseIdx = (phraseIdx + 1) % active.length;
+      document.getElementById('purinPhrase').textContent = `"${active[phraseIdx]}"`;
 
       const img = document.getElementById('purinHeroImage');
+      const hat = document.getElementById('purinSantaHat');
       img.classList.add('scale-95');
-      setTimeout(() => img.classList.remove('scale-95'), 150);
+      if (hat) hat.classList.add('scale-95');
+      setTimeout(() => {
+        img.classList.remove('scale-95');
+        if (hat) hat.classList.remove('scale-95');
+      }, 150);
 
-      showToast('🍮', 'Purin te manda un saludo.');
+      showToast(isChristmasMode ? '🎄' : '🍮', isChristmasMode ? 'Purin navideño te manda un abrazo.' : 'Purin te manda un saludo.');
     }
 
-    // 2. Toggle Pose
+    // 2. Toggle Pose (repositions Santa hat smoothly too)
     let currentPose = 1;
     function switchPurinPose() {
       const img = document.getElementById('purinHeroImage');
+      const hat = document.getElementById('purinSantaHat');
       if (currentPose === 1) {
         img.src = 'images/vecteezy_sanrio-pompompurin-one_54755141.jpg';
+        if (hat) hat.classList.add('hat-pose-2');
         currentPose = 2;
         showToast('🐾', 'Purin cambió a pose feliz.');
       } else {
         img.src = 'images/vecteezy_cute-pompompurin-sanrio_54755124.jpg';
+        if (hat) hat.classList.remove('hat-pose-2');
         currentPose = 1;
         showToast('🍮', 'Purin volvió a su pose tierna.');
       }
@@ -899,19 +2832,94 @@
     function triggerConfettiLove() {
       if (window.confetti) {
         confetti({
-          particleCount: 35,
-          spread: 60,
+          particleCount: 40,
+          spread: 65,
           origin: { y: 0.7 },
-          colors: ['#f59e0b', '#fde68a', '#d97706', '#592100']
+          colors: isChristmasMode
+            ? ['#dc2626', '#16a34a', '#f59e0b', '#fde68a']
+            : ['#f59e0b', '#fde68a', '#d97706', '#592100']
         });
       }
       showToast('💛', 'Abrazo enviado.');
     }
 
     // ========================================================
-    // 5. SISTEMA PRIVADO DE NOTAS (CONTRASEÑA + EDICIÓN)
+    // 5. SISTEMA PRIVADO DE MENSAJES INTERCONECTADOS
+    //    (Hilos de respuestas + Reacciones + Sincronización en vivo)
     // ========================================================
     const NOTES_PASSWORD = "teamomas";
+    let currentFilter = 'all';
+    let openReplyBoxes = new Set();
+    let cloudPollInterval = null;
+    let isSyncing = false;
+    let lastSyncLabel = '';
+
+    function getActiveCloudUrl() {
+      const override = (localStorage.getItem(CLOUD_URL_OVERRIDE_KEY) || '').trim();
+      const raw = override || (CLOUD_DB_URL || '').trim();
+      if (!raw) return '';
+      return raw.replace(/\/+$/, '').replace(/\.json$/i, '');
+    }
+
+    function normalizeNote(n, fallbackIdx = 0) {
+      if (!n || typeof n !== 'object') return null;
+      const reacciones = (n.reacciones && typeof n.reacciones === 'object' && !Array.isArray(n.reacciones))
+        ? { ...n.reacciones }
+        : {};
+      let respuestas = [];
+      if (Array.isArray(n.respuestas)) {
+        respuestas = n.respuestas.filter(Boolean);
+      } else if (n.respuestas && typeof n.respuestas === 'object') {
+        respuestas = Object.values(n.respuestas).filter(Boolean);
+      }
+      respuestas.sort((a, b) => (a.ts || 0) - (b.ts || 0));
+
+      return {
+        id: String(n.id || ('nota-' + (Date.now() + fallbackIdx))),
+        autor: String(n.autor || 'Rome'),
+        fecha: String(n.fecha || 'Reciente'),
+        texto: String(n.texto || ''),
+        icono: String(n.icono || '🍮'),
+        ts: typeof n.ts === 'number' ? n.ts : (100000 - fallbackIdx),
+        reacciones,
+        respuestas
+      };
+    }
+
+    function sortNotes(notes) {
+      return [...notes].sort((a, b) => (b.ts || 0) - (a.ts || 0));
+    }
+
+    function getNowDateStr() {
+      const now = new Date();
+      return `${String(now.getDate()).padStart(2, '0')}/${String(now.getMonth() + 1).padStart(2, '0')}/${now.getFullYear()}`;
+    }
+
+    function getNowTimeStr() {
+      const now = new Date();
+      return `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
+    }
+
+    function updateSyncStatusUI(state, customText) {
+      const badge = document.getElementById('syncStatusBadge');
+      if (!badge) return;
+      const url = getActiveCloudUrl();
+
+      if (state === 'syncing') {
+        badge.className = 'inline-flex items-center gap-1.5 bg-custard-100 text-cocoa px-3 py-1 rounded-full text-[11px] font-bold border border-custard-400';
+        badge.innerHTML = '<span>⏳</span><span>Sincronizando...</span>';
+      } else if (state === 'connected' || (state !== 'error' && url)) {
+        badge.className = 'inline-flex items-center gap-1.5 bg-holly-mint text-holly-pine px-3 py-1 rounded-full text-[11px] font-bold border border-holly-pine/40';
+        const suffix = customText || (lastSyncLabel ? ` • ${lastSyncLabel}` : '');
+        badge.innerHTML = `<span>🟢</span><span>Conectado en vivo${escapeHtml(suffix)}</span>`;
+      } else if (state === 'error') {
+        badge.className = 'inline-flex items-center gap-1.5 bg-holly-soft text-holly-red px-3 py-1 rounded-full text-[11px] font-bold border border-holly-red/40';
+        badge.innerHTML = `<span>⚠️</span><span>${escapeHtml(customText || 'Sin conexión a la nube')}</span>`;
+      } else {
+        badge.className = 'inline-flex items-center gap-1.5 bg-custard-50 text-cocoa-light px-3 py-1 rounded-full text-[11px] font-bold border border-custard-300';
+        badge.innerHTML = '<span>💾</span><span>Modo local (GitHub)</span>';
+      }
+    }
 
     function isNotesUnlocked() {
       return sessionStorage.getItem('notesUnlocked') === 'true';
@@ -923,10 +2931,17 @@
       if (isNotesUnlocked()) {
         if (lockedView) lockedView.classList.add('hidden');
         if (unlockedView) unlockedView.classList.remove('hidden');
+        syncCloudInputDisplay();
+        updateSyncStatusUI();
         renderNotes();
+        startCloudPolling();
+        if (getActiveCloudUrl()) {
+          refreshCloudNotes(false);
+        }
       } else {
         if (lockedView) lockedView.classList.remove('hidden');
         if (unlockedView) unlockedView.classList.add('hidden');
+        stopCloudPolling();
       }
     }
 
@@ -939,7 +2954,7 @@
         if (errorEl) errorEl.classList.add('hidden');
         sessionStorage.setItem('notesUnlocked', 'true');
         checkNotesLockState();
-        showToast('🔑', '¡Buzón desbloqueado con amor!');
+        showToast('🔑', '¡Notitas desbloqueadas con amor!');
       } else {
         if (errorEl) errorEl.classList.remove('hidden');
         input.classList.add('ring-2', 'ring-rose-500');
@@ -955,54 +2970,337 @@
 
     function getStoredNotes() {
       try {
-        const stored = localStorage.getItem('karla_rome_secret_notes');
+        const stored = localStorage.getItem(LOCAL_NOTES_KEY);
         if (stored) {
           const parsed = JSON.parse(stored);
-          if (Array.isArray(parsed) && parsed.length > 0) return parsed;
+          if (Array.isArray(parsed) && parsed.length > 0) {
+            return sortNotes(parsed.map((n, i) => normalizeNote(n, i)).filter(Boolean));
+          }
         }
       } catch (e) {
         console.error(e);
       }
-      return [...DEFAULT_SAVED_NOTES];
+      return sortNotes(DEFAULT_SAVED_NOTES.map((n, i) => normalizeNote(n, i)).filter(Boolean));
     }
 
-    function saveStoredNotes(notes) {
-      localStorage.setItem('karla_rome_secret_notes', JSON.stringify(notes));
+    function saveStoredNotesLocal(notes) {
+      const clean = sortNotes(notes.map((n, i) => normalizeNote(n, i)).filter(Boolean));
+      localStorage.setItem(LOCAL_NOTES_KEY, JSON.stringify(clean));
+      renderNotes();
+      return clean;
+    }
+
+    // Cloud REST helpers (Firebase Realtime Database — zero SDK needed)
+    async function cloudPutNote(note) {
+      const base = getActiveCloudUrl();
+      if (!base) return true;
+      try {
+        updateSyncStatusUI('syncing');
+        const res = await fetch(`${base}/notas/${encodeURIComponent(note.id)}.json`, {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(note)
+        });
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        lastSyncLabel = getNowTimeStr();
+        updateSyncStatusUI('connected');
+        return true;
+      } catch (err) {
+        console.error('Error guardando nota en la nube:', err);
+        updateSyncStatusUI('error', 'Guardado solo local');
+        showToast('⚠️', 'Se guardó aquí, pero falló la subida en vivo.');
+        return false;
+      }
+    }
+
+    async function cloudDeleteNote(noteId) {
+      const base = getActiveCloudUrl();
+      if (!base) return true;
+      try {
+        updateSyncStatusUI('syncing');
+        const res = await fetch(`${base}/notas/${encodeURIComponent(noteId)}.json`, {
+          method: 'DELETE'
+        });
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        lastSyncLabel = getNowTimeStr();
+        updateSyncStatusUI('connected');
+        return true;
+      } catch (err) {
+        console.error('Error eliminando nota en la nube:', err);
+        updateSyncStatusUI('error', 'No se pudo borrar en nube');
+        return false;
+      }
+    }
+
+    async function refreshCloudNotes(manual = false) {
+      const base = getActiveCloudUrl();
+      if (!base) {
+        if (manual) {
+          renderNotes();
+          toggleCloudPanel(true);
+          showToast('💡', 'Para sincronizar entre celulares, conecta tu URL de Firebase.');
+        }
+        return;
+      }
+      if (isSyncing) return;
+      isSyncing = true;
+      if (manual) updateSyncStatusUI('syncing');
+
+      try {
+        const res = await fetch(`${base}/notas.json?t=${Date.now()}`, { cache: 'no-store' });
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        const data = await res.json();
+
+        if (data === null) {
+          // First time connected: upload current local notes so nothing is lost
+          const localNotes = getStoredNotes();
+          const payload = {};
+          localNotes.forEach(n => { payload[n.id] = n; });
+          await fetch(`${base}/notas.json`, {
+            method: 'PUT',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload)
+          });
+          lastSyncLabel = getNowTimeStr();
+          updateSyncStatusUI('connected');
+          if (manual) showToast('☁️', '¡Tus mensajes iniciales se subieron a la nube!');
+        } else {
+          const list = Array.isArray(data)
+            ? data.filter(Boolean)
+            : Object.entries(data).map(([k, v]) => (v && typeof v === 'object' ? { ...v, id: v.id || k } : null)).filter(Boolean);
+          const normalized = sortNotes(list.map((n, i) => normalizeNote(n, i)).filter(Boolean));
+          localStorage.setItem(LOCAL_NOTES_KEY, JSON.stringify(normalized));
+
+          // Avoid wiping an open inline reply box input while background-polling
+          const activeEl = document.activeElement;
+          const isTypingReply = activeEl && activeEl.classList && activeEl.classList.contains('reply-input-field');
+          if (!isTypingReply || manual) {
+            renderNotes();
+          }
+          lastSyncLabel = getNowTimeStr();
+          updateSyncStatusUI('connected');
+          if (manual) showToast('🔄', 'Mensajes actualizados en vivo.');
+        }
+      } catch (err) {
+        console.error('Error sincronizando:', err);
+        updateSyncStatusUI('error', 'Revisa la URL o reglas');
+        if (manual) showToast('⚠️', 'No se pudo conectar. Revisa la URL en "Conectar en vivo".');
+      } finally {
+        isSyncing = false;
+      }
+    }
+
+    function startCloudPolling() {
+      stopCloudPolling();
+      if (!getActiveCloudUrl()) return;
+      cloudPollInterval = setInterval(() => {
+        if (isNotesUnlocked() && !document.hidden && getActiveCloudUrl()) {
+          refreshCloudNotes(false);
+        }
+      }, 6000);
+    }
+
+    function stopCloudPolling() {
+      if (cloudPollInterval) {
+        clearInterval(cloudPollInterval);
+        cloudPollInterval = null;
+      }
+    }
+
+    function toggleCloudPanel(forceOpen) {
+      const panel = document.getElementById('cloudConfigPanel');
+      if (!panel) return;
+      if (typeof forceOpen === 'boolean') {
+        panel.classList.toggle('hidden', !forceOpen);
+      } else {
+        panel.classList.toggle('hidden');
+      }
+      if (!panel.classList.contains('hidden')) {
+        syncCloudInputDisplay();
+      }
+    }
+
+    function syncCloudInputDisplay() {
+      const input = document.getElementById('cloudDbUrlInput');
+      const hint = document.getElementById('cloudConfigHint');
+      const active = getActiveCloudUrl();
+      if (input) input.value = active;
+      if (hint) {
+        if (CLOUD_DB_URL && !localStorage.getItem(CLOUD_URL_OVERRIDE_KEY)) {
+          hint.textContent = '✅ Esta conexión ya viene fija en index.html para GitHub Pages.';
+        } else if (active) {
+          hint.textContent = '✅ Guardada en este navegador. Para que Karla la tenga automático sin pegarla, ponla en CLOUD_DB_URL dentro de index.html.';
+        } else {
+          hint.textContent = 'Mientras esté vacío, los mensajes funcionan localmente y puedes usar "Copiar para GitHub".';
+        }
+      }
+    }
+
+    async function saveCloudDbUrl() {
+      const input = document.getElementById('cloudDbUrlInput');
+      if (!input) return;
+      const val = (input.value || '').trim().replace(/\/+$/, '').replace(/\.json$/i, '');
+      if (!val || !/^https:\/\/.+\.(firebaseio\.com|firebasedatabase\.app)/i.test(val)) {
+        showToast('⚠️', 'Pega una URL válida de Firebase (termina en firebaseio.com o firebasedatabase.app).');
+        return;
+      }
+      localStorage.setItem(CLOUD_URL_OVERRIDE_KEY, val);
+      syncCloudInputDisplay();
+      startCloudPolling();
+      await refreshCloudNotes(true);
+    }
+
+    function disconnectCloudDb() {
+      localStorage.removeItem(CLOUD_URL_OVERRIDE_KEY);
+      stopCloudPolling();
+      syncCloudInputDisplay();
+      updateSyncStatusUI();
+      showToast('💾', CLOUD_DB_URL ? 'Se volvió a la URL fija de index.html.' : 'Desconectado: volviste a modo local.');
+    }
+
+    // Filter tabs
+    function setNotesFilter(filter) {
+      currentFilter = filter;
+      document.querySelectorAll('.note-filter-btn').forEach((btn) => {
+        const isActive = btn.getAttribute('data-filter') === filter;
+        if (isActive) {
+          btn.className = 'note-filter-btn px-3 py-1.5 rounded-full border border-cocoa bg-custard-300 text-cocoa transition-colors';
+        } else {
+          btn.className = 'note-filter-btn px-3 py-1.5 rounded-full border border-custard-400 bg-white text-cocoa-light hover:bg-custard-50 transition-colors';
+        }
+      });
       renderNotes();
     }
 
     function renderNotes() {
       const grid = document.getElementById('notesGrid');
+      const stats = document.getElementById('notesSummaryStats');
       if (!grid) return;
-      const notes = getStoredNotes();
+
+      const allNotes = getStoredNotes();
+      const totalReplies = allNotes.reduce((sum, n) => sum + (Array.isArray(n.respuestas) ? n.respuestas.length : 0), 0);
+      if (stats) {
+        stats.textContent = `${allNotes.length} ${allNotes.length === 1 ? 'mensaje' : 'mensajes'} · ${totalReplies} ${totalReplies === 1 ? 'respuesta' : 'respuestas'}`;
+      }
+
+      const filtered = allNotes.filter((n) => {
+        if (currentFilter === 'all') return true;
+        if (currentFilter === 'Rome') return n.autor.includes('Rome');
+        if (currentFilter === 'Karla') return n.autor.includes('Karla');
+        if (currentFilter === 'replied') return Array.isArray(n.respuestas) && n.respuestas.length > 0;
+        return true;
+      });
+
       grid.innerHTML = '';
 
-      notes.forEach((note) => {
-        const isRome = note.autor.includes('Rome');
-        const bgClass = isRome ? 'bg-custard-100 border-custard-300' : 'bg-rose-50 border-rose-200';
-        const badgeClass = isRome ? 'bg-amber-200 text-amber-900' : 'bg-rose-200 text-rose-900';
+      if (filtered.length === 0) {
+        grid.innerHTML = `
+          <div class="col-span-full bg-custard-50 border border-dashed border-custard-400 rounded-2xl p-6 text-center text-xs sm:text-sm text-cocoa-light">
+            No hay mensajes en esta categoría todavía. ¡Escribe uno arriba! 💌
+          </div>
+        `;
+        return;
+      }
+
+      filtered.forEach((note) => {
+        const isBoth = note.autor.includes('&');
+        const isRome = note.autor.includes('Rome') && !isBoth;
+        const bgClass = isBoth
+          ? 'bg-gradient-to-br from-custard-100 to-holly-mint/40 border-holly-pine/40'
+          : isRome
+            ? 'bg-custard-100/90 border-custard-400'
+            : 'bg-rose-50/90 border-rose-200';
+        const badgeClass = isBoth
+          ? 'bg-holly-mint text-holly-pine'
+          : isRome
+            ? 'bg-amber-200 text-amber-900'
+            : 'bg-rose-200 text-rose-900';
+
+        const reacciones = note.reacciones || {};
+        const reactionsHtml = REACTION_EMOJIS.map((emoji) => {
+          const count = Number(reacciones[emoji] || 0);
+          const activeClass = count > 0
+            ? 'bg-white border-cocoa/40 text-cocoa font-bold shadow-xs'
+            : 'bg-white/60 border-custard-300 text-cocoa-light hover:bg-white';
+          return `<button type="button" onclick="reactToNote('${escapeAttr(note.id)}', '${emoji}')" class="px-2 py-0.5 rounded-full border text-[11px] flex items-center gap-1 transition-all ${activeClass}">
+            <span>${emoji}</span>${count > 0 ? `<span>${count}</span>` : ''}
+          </button>`;
+        }).join('');
+
+        const replies = Array.isArray(note.respuestas) ? note.respuestas : [];
+        const repliesHtml = replies.length > 0 ? `
+          <div class="reply-thread mt-3 space-y-2">
+            ${replies.map((r) => {
+              const rIsRome = String(r.autor || '').includes('Rome');
+              const avatarBg = rIsRome ? 'bg-custard-300 text-cocoa' : 'bg-rose-200 text-rose-900';
+              const initial = rIsRome ? 'R' : 'K';
+              return `
+                <div class="reply-item bg-white/90 rounded-xl p-2.5 border border-black/10 flex items-start gap-2 shadow-2xs">
+                  <span class="w-5 h-5 rounded-full ${avatarBg} border border-cocoa/30 text-[10px] font-extrabold flex items-center justify-center shrink-0 mt-0.5">${initial}</span>
+                  <div class="flex-grow min-w-0">
+                    <div class="flex items-center justify-between gap-2">
+                      <span class="text-[10px] font-bold text-cocoa">${escapeHtml(r.autor || 'Karla')} · <span class="font-normal text-cocoa-light">${escapeHtml(r.fecha || '')}</span></span>
+                      <button type="button" onclick="deleteReply('${escapeAttr(note.id)}', '${escapeAttr(r.id)}')" title="Eliminar respuesta" class="text-[10px] text-rose-600/80 hover:text-rose-700 px-1">✕</button>
+                    </div>
+                    <p class="text-xs text-cocoa-dark leading-relaxed mt-0.5 break-words">${escapeHtml(r.texto || '')}</p>
+                  </div>
+                </div>
+              `;
+            }).join('')}
+          </div>
+        ` : '';
+
+        const isReplyOpen = openReplyBoxes.has(note.id);
+        const defaultReplyAuthor = isRome ? 'Karla' : 'Rome';
 
         const card = document.createElement('div');
-        card.className = `p-4 rounded-2xl border ${bgClass} shadow-xs flex flex-col justify-between text-xs text-cocoa transition-all hover:shadow-md`;
+        card.className = `p-4 rounded-2xl border-2 ${bgClass} shadow-xs flex flex-col justify-between text-xs text-cocoa transition-all hover:shadow-md`;
         card.innerHTML = `
           <div>
-            <div class="flex items-center justify-between mb-2">
-              <span class="font-bold text-[10px] px-2 py-0.5 rounded-full ${badgeClass}">
+            <div class="flex items-center justify-between gap-2 mb-2">
+              <span class="font-bold text-[10px] px-2.5 py-0.5 rounded-full ${badgeClass}">
                 De: ${escapeHtml(note.autor)}
               </span>
-              <span class="text-sm">${note.icono || '🍮'}</span>
+              <span class="text-base">${escapeHtml(note.icono || '🍮')}</span>
             </div>
-            <p class="font-body text-sm text-cocoa-dark font-medium leading-relaxed mt-1">
-              "${escapeHtml(note.texto)}"
-            </p>
+            <p class="font-body text-sm text-cocoa-dark font-medium leading-relaxed mt-1 whitespace-pre-wrap break-words">"${escapeHtml(note.texto)}"</p>
+
+            <!-- Reacciones -->
+            <div class="flex flex-wrap items-center gap-1.5 mt-3">
+              ${reactionsHtml}
+            </div>
+
+            <!-- Hilo de respuestas interconectadas -->
+            ${repliesHtml}
+
+            <!-- Formulario inline para responder -->
+            <div id="replyBox-${escapeAttr(note.id)}" class="${isReplyOpen ? '' : 'hidden'} mt-3 bg-white/95 rounded-xl p-2.5 border border-custard-400 space-y-2">
+              <div class="flex items-center justify-between gap-2 text-[11px] font-bold text-cocoa">
+                <span>Responder como:</span>
+                <select id="replyAuthor-${escapeAttr(note.id)}" class="px-2 py-0.5 rounded-lg border border-custard-400 bg-custard-50 text-[11px] font-bold text-cocoa focus:outline-none">
+                  <option value="Karla" ${defaultReplyAuthor === 'Karla' ? 'selected' : ''}>Karla</option>
+                  <option value="Rome" ${defaultReplyAuthor === 'Rome' ? 'selected' : ''}>Rome</option>
+                </select>
+              </div>
+              <div class="flex gap-1.5">
+                <input type="text" id="replyInput-${escapeAttr(note.id)}" placeholder="Escribe una respuesta..." onkeyup="if(event.key==='Enter') submitReply('${escapeAttr(note.id)}')" class="reply-input-field flex-grow min-w-0 px-3 py-1.5 rounded-lg border border-custard-400 bg-custard-50 text-xs text-cocoa focus:outline-none focus:border-cocoa" />
+                <button type="button" onclick="submitReply('${escapeAttr(note.id)}')" class="btn-squish bg-custard-300 hover:bg-custard-400 text-cocoa font-bold text-[11px] px-3 py-1.5 rounded-lg border border-cocoa shrink-0">
+                  Enviar
+                </button>
+              </div>
+            </div>
           </div>
-          <div class="pt-3 border-t border-black/10 mt-3 flex items-center justify-between text-[11px] text-cocoa-light">
-            <span>${note.fecha || 'Reciente'}</span>
+
+          <div class="pt-3 border-t border-black/10 mt-3 flex flex-wrap items-center justify-between gap-2 text-[11px] text-cocoa-light">
+            <span>${escapeHtml(note.fecha || 'Reciente')}</span>
             <div class="flex items-center gap-1">
-              <button onclick="openEditNoteModal('${note.id}')" title="Editar nota" class="px-2 py-0.5 hover:bg-black/5 rounded font-bold text-cocoa">
-                ✏️ Editar
+              <button type="button" onclick="toggleReplyBox('${escapeAttr(note.id)}')" class="px-2 py-0.5 hover:bg-white/70 rounded-lg font-bold text-holly-pine">
+                💬 ${replies.length > 0 ? `Responder (${replies.length})` : 'Responder'}
               </button>
-              <button onclick="deleteNote('${note.id}')" title="Eliminar nota" class="px-1.5 py-0.5 hover:bg-rose-100 rounded text-rose-700">
+              <button type="button" onclick="openEditNoteModal('${escapeAttr(note.id)}')" title="Editar nota" class="px-2 py-0.5 hover:bg-black/5 rounded-lg font-bold text-cocoa">
+                ✏️
+              </button>
+              <button type="button" onclick="deleteNote('${escapeAttr(note.id)}')" title="Eliminar nota" class="px-1.5 py-0.5 hover:bg-rose-100 rounded-lg text-rose-700">
                 🗑️
               </button>
             </div>
@@ -1012,32 +3310,103 @@
       });
     }
 
-    function saveNewNote() {
+    function toggleReplyBox(noteId) {
+      if (openReplyBoxes.has(noteId)) {
+        openReplyBoxes.delete(noteId);
+      } else {
+        openReplyBoxes.add(noteId);
+      }
+      renderNotes();
+      if (openReplyBoxes.has(noteId)) {
+        const input = document.getElementById('replyInput-' + noteId);
+        if (input) input.focus();
+      }
+    }
+
+    async function submitReply(noteId) {
+      const input = document.getElementById('replyInput-' + noteId);
+      const authorSel = document.getElementById('replyAuthor-' + noteId);
+      if (!input) return;
+      const text = input.value.trim();
+      if (!text) {
+        showToast('💬', 'Escribe tu respuesta primero.');
+        return;
+      }
+
+      const notes = getStoredNotes();
+      const idx = notes.findIndex(n => n.id === noteId);
+      if (idx === -1) return;
+
+      const reply = {
+        id: 'resp-' + Date.now() + '-' + Math.floor(Math.random() * 1000),
+        autor: authorSel ? authorSel.value : 'Karla',
+        fecha: `${getNowDateStr()} ${getNowTimeStr()}`,
+        texto: text,
+        ts: Date.now()
+      };
+
+      notes[idx].respuestas = [...(notes[idx].respuestas || []), reply];
+      const updatedNote = notes[idx];
+      saveStoredNotesLocal(notes);
+      showToast('💬', 'Respuesta conectada al mensaje.');
+      await cloudPutNote(updatedNote);
+    }
+
+    async function deleteReply(noteId, replyId) {
+      if (!confirm('¿Eliminar esta respuesta?')) return;
+      const notes = getStoredNotes();
+      const idx = notes.findIndex(n => n.id === noteId);
+      if (idx === -1) return;
+
+      notes[idx].respuestas = (notes[idx].respuestas || []).filter(r => r.id !== replyId);
+      const updatedNote = notes[idx];
+      saveStoredNotesLocal(notes);
+      showToast('🗑️', 'Respuesta eliminada.');
+      await cloudPutNote(updatedNote);
+    }
+
+    async function reactToNote(noteId, emoji) {
+      const notes = getStoredNotes();
+      const idx = notes.findIndex(n => n.id === noteId);
+      if (idx === -1) return;
+
+      const reacciones = { ...(notes[idx].reacciones || {}) };
+      reacciones[emoji] = Number(reacciones[emoji] || 0) + 1;
+      notes[idx].reacciones = reacciones;
+      const updatedNote = notes[idx];
+
+      saveStoredNotesLocal(notes);
+      await cloudPutNote(updatedNote);
+    }
+
+    async function saveNewNote() {
       const textInput = document.getElementById('newNoteText');
       const authorSelect = document.getElementById('newNoteAuthor');
       const iconSelect = document.getElementById('newNoteIcon');
       const text = textInput.value.trim();
 
       if (!text) {
-        showToast('📝', 'Escribe algo primero en la nota.');
+        showToast('📝', 'Escribe algo primero en el mensaje.');
         return;
       }
 
-      const notes = getStoredNotes();
-      const now = new Date();
-      const dateStr = `${String(now.getDate()).padStart(2, '0')}/${String(now.getMonth() + 1).padStart(2, '0')}/${now.getFullYear()}`;
-
-      notes.unshift({
-        id: 'nota-' + Date.now(),
+      const newNote = {
+        id: 'nota-' + Date.now() + '-' + Math.floor(Math.random() * 1000),
         autor: authorSelect.value,
-        fecha: dateStr,
+        fecha: `${getNowDateStr()} ${getNowTimeStr()}`,
         texto: text,
-        icono: iconSelect.value
-      });
+        icono: iconSelect.value,
+        ts: Date.now(),
+        reacciones: {},
+        respuestas: []
+      };
 
-      saveStoredNotes(notes);
+      const notes = getStoredNotes();
+      notes.unshift(newNote);
+      saveStoredNotesLocal(notes);
       textInput.value = '';
-      showToast('💌', 'Nota guardada exitosamente.');
+      showToast('💌', '¡Notita enviada!');
+      await cloudPutNote(newNote);
     }
 
     function openEditNoteModal(noteId) {
@@ -1057,7 +3426,7 @@
       document.getElementById('editNoteModal').classList.add('hidden');
     }
 
-    function saveEditedNote() {
+    async function saveEditedNote() {
       const id = document.getElementById('editNoteId').value;
       const author = document.getElementById('editNoteAuthor').value;
       const icon = document.getElementById('editNoteIcon').value;
@@ -1074,17 +3443,21 @@
         notes[idx].autor = author;
         notes[idx].icono = icon;
         notes[idx].texto = text;
-        saveStoredNotes(notes);
+        const updatedNote = notes[idx];
+        saveStoredNotesLocal(notes);
         closeEditNoteModal();
         showToast('✏️', 'Nota actualizada con éxito.');
+        await cloudPutNote(updatedNote);
       }
     }
 
-    function deleteNote(noteId) {
-      if (!confirm('¿Seguro que deseas eliminar esta nota?')) return;
+    async function deleteNote(noteId) {
+      if (!confirm('¿Seguro que deseas eliminar este mensaje y sus respuestas?')) return;
       const notes = getStoredNotes().filter(n => n.id !== noteId);
-      saveStoredNotes(notes);
-      showToast('🗑️', 'Nota eliminada.');
+      openReplyBoxes.delete(noteId);
+      saveStoredNotesLocal(notes);
+      showToast('🗑️', 'Mensaje eliminado.');
+      await cloudDeleteNote(noteId);
     }
 
     // Copiar código de notas para pegarlo en el archivo de GitHub
@@ -1104,6 +3477,12 @@
       });
     }
 
+    function escapeAttr(s) {
+      return String(s).replace(/[&<>"'\\]/g, function (m) {
+        return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;', '\\': '&#92;' }[m];
+      });
+    }
+
     // 6. Toast Notification
     let toastTimeout = null;
     function showToast(icon, msg) {
@@ -1118,14 +3497,117 @@
       toastTimeout = setTimeout(() => {
         toast.classList.remove('translate-y-0', 'opacity-100');
         toast.classList.add('translate-y-24', 'opacity-0');
-      }, 2400);
+      }, 2800);
     }
 
-    // Inicializar estado del buzón de notas
-    document.addEventListener('DOMContentLoaded', () => {
+    // ===== Sección de música: canción grande + selector de pequeñas =====
+    let musicShowcaseReady = false;
+
+    function updateMusicCardStates() {
+      const showcase = document.getElementById('musicShowcase');
+      const featuredSlot = document.getElementById('musicFeatured');
+      if (!showcase || !featuredSlot) return;
+      const featuredCard = featuredSlot.querySelector('.music-card');
+      const featuredId = featuredCard ? featuredCard.dataset.song : '';
+      if (featuredId) showcase.dataset.featured = featuredId;
+
+      showcase.querySelectorAll('.music-card').forEach((card) => {
+        const isFeatured = card === featuredCard;
+        card.classList.toggle('is-featured', isFeatured);
+
+        const video = card.querySelector('video');
+        if (video) {
+          if (isFeatured) video.setAttribute('controls', '');
+          else video.removeAttribute('controls');
+        }
+
+        if (isFeatured) {
+          card.removeAttribute('role');
+          card.removeAttribute('tabindex');
+          card.removeAttribute('aria-label');
+          card.setAttribute('aria-current', 'true');
+        } else {
+          card.setAttribute('role', 'button');
+          card.setAttribute('tabindex', '0');
+          card.setAttribute('aria-label', `Poner ${card.dataset.title} de ${card.dataset.artist} en grande`);
+          card.removeAttribute('aria-current');
+        }
+      });
+    }
+
+    function setFeaturedSong(songId, options = {}) {
+      const showcase = document.getElementById('musicShowcase');
+      const featuredSlot = document.getElementById('musicFeatured');
+      const thumbsGrid = document.getElementById('musicThumbs');
+      if (!showcase || !featuredSlot || !thumbsGrid) return;
+
+      const cards = Array.from(showcase.querySelectorAll('.music-card'));
+      const current = featuredSlot.querySelector('.music-card');
+      const target = cards.find((card) => card.dataset.song === songId);
+      if (!current || !target || target === current) return;
+
+      // Pausar cualquier video antes de intercambiar posiciones
+      cards.forEach((card) => {
+        const video = card.querySelector('video');
+        if (video && !video.paused) video.pause();
+      });
+
+      // La canción elegida sube al lugar grande y la anterior ocupa su puesto abajo
+      const placeholder = document.createComment('music-swap');
+      thumbsGrid.insertBefore(placeholder, target);
+      featuredSlot.replaceChild(target, current);
+      placeholder.parentNode.replaceChild(current, placeholder);
+
+      updateMusicCardStates();
+
+      if (options.scroll !== false) {
+        const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        const rect = featuredSlot.getBoundingClientRect();
+        const fullyVisible = rect.top >= 76 && rect.bottom <= window.innerHeight - 8;
+        if (!fullyVisible) {
+          const top = rect.top + window.scrollY - 80;
+          window.scrollTo({ top: Math.max(0, top), behavior: reduceMotion ? 'auto' : 'smooth' });
+        }
+      }
+    }
+
+    function initMusicShowcase() {
+      const showcase = document.getElementById('musicShowcase');
+      if (!showcase || musicShowcaseReady) return;
+      musicShowcaseReady = true;
+
+      showcase.addEventListener('click', (event) => {
+        const card = event.target && event.target.closest ? event.target.closest('.music-card') : null;
+        if (!card || !showcase.contains(card) || card.classList.contains('is-featured')) return;
+        setFeaturedSong(card.dataset.song);
+      });
+
+      showcase.addEventListener('keydown', (event) => {
+        if (event.key !== 'Enter' && event.key !== ' ') return;
+        const card = event.target && event.target.closest ? event.target.closest('.music-card') : null;
+        if (!card || !showcase.contains(card) || card.classList.contains('is-featured')) return;
+        event.preventDefault();
+        setFeaturedSong(card.dataset.song);
+      });
+
+      updateMusicCardStates();
+    }
+
+    // Inicializar toda la experiencia
+    function initApp() {
+      applyChristmasMode();
+      updateChristmasCountdown();
+      if (countdownInterval) clearInterval(countdownInterval);
+      countdownInterval = setInterval(updateChristmasCountdown, 1000);
       checkNotesLockState();
-    });
-    checkNotesLockState();
+      initMusicShowcase();
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', initApp);
+    } else {
+      initApp();
+    }
   </script>
 </body>
 </html>
